@@ -1,0 +1,3799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NEXUS TRAVEL — Future Ready Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+/* ============================================================
+   GLOBAL.CSS — NEXUS TRAVEL  |  ADVANCED CSS EDITION
+   ============================================================ */
+
+
+:root {
+  --bg: #03050d;
+  --bg2: #060b18;
+  --surface: rgba(255,255,255,0.032);
+  --surface-solid: #0c1428;
+  --surface2: rgba(255,255,255,0.055);
+  --glass: rgba(13, 22, 48, 0.55);
+  --glass-border: rgba(99,140,255,0.14);
+  --glass-border-hot: rgba(99,140,255,0.45);
+
+  --accent: #4f7fff;
+  --accent-dim: rgba(79,127,255,0.18);
+  --accent-glow: rgba(79,127,255,0.35);
+  --accent2: #00f5c8;
+  --accent2-dim: rgba(0,245,200,0.15);
+  --accent2-glow: rgba(0,245,200,0.3);
+  --accent3: #ff4f82;
+  --accent3-dim: rgba(255,79,130,0.15);
+  --accent3-glow: rgba(255,79,130,0.3);
+
+  --text: #dce8ff;
+  --text-muted: #5a6a9a;
+  --text-dim: #8898cc;
+
+  /* Aliases for backward compatibility */
+  --muted: #5a6a9a;
+  --border: rgba(99,140,255,0.14);
+  --surface: rgba(13, 22, 48, 0.55);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --radius: 18px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+#cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--accent2);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s cubic-bezier(0.34,1.56,0.64,1), height 0.25s cubic-bezier(0.34,1.56,0.64,1), background 0.2s;
+  mix-blend-mode: screen;
+  will-change: left, top;
+}
+#cursor-ring {
+  position: fixed;
+  width: 34px; height: 34px;
+  border: 1.5px solid rgba(0,245,200,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.35s cubic-bezier(0.34,1.56,0.64,1), height 0.35s cubic-bezier(0.34,1.56,0.64,1), border-color 0.25s;
+  will-change: left, top;
+}
+body.cursor-hover #cursor { width: 18px; height: 18px; background: var(--accent); }
+body.cursor-hover #cursor-ring { width: 54px; height: 54px; border-color: rgba(79,127,255,0.55); }
+
+/* Hide default cursor everywhere EXCEPT the book modal */
+body:not(.modal-open) * { cursor: none !important; }
+body:not(.modal-open) { cursor: none; }
+
+/* Normal cursor inside payment modal */
+body.modal-open .modal-overlay,
+body.modal-open .modal-overlay * { cursor: auto; }
+body.modal-open .modal-overlay button,
+body.modal-open .modal-overlay a,
+body.modal-open .modal-overlay select { cursor: pointer; }
+body.modal-open .modal-overlay input { cursor: text; }
+
+/* Hide custom cursor elements when payment modal is open */
+body.modal-open #cursor,
+body.modal-open #cursor-ring { opacity: 0 !important; pointer-events: none; }
+
+/* GRAIN TEXTURE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -200%;
+  width: 400%; height: 400%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9997;
+  animation: grainShift 7s steps(9) infinite;
+}
+@keyframes grainShift {
+  0%   { transform: translate(0,0) }
+  11%  { transform: translate(-3%,-4%) }
+  22%  { transform: translate(4%,2%) }
+  33%  { transform: translate(-2%,5%) }
+  44%  { transform: translate(3%,-3%) }
+  55%  { transform: translate(-4%,4%) }
+  66%  { transform: translate(2%,-5%) }
+  77%  { transform: translate(-3%,2%) }
+  88%  { transform: translate(4%,3%) }
+  100% { transform: translate(0,0) }
+}
+
+/* AMBIENT GLOW */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 15%, rgba(79,127,255,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 45% at 85% 85%, rgba(0,245,200,0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at 65% 5%, rgba(255,79,130,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAV GLASSMORPHISM */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 52px;
+  height: 68px;
+  background: rgba(3,5,13,0.65);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border-bottom: 1px solid var(--glass-border);
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.nav.scrolled {
+  background: rgba(3,5,13,0.9);
+  box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+}
+/* animated bottom line */
+.nav::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), var(--accent3), transparent);
+  opacity: 0.3;
+  animation: navLineFlow 5s linear infinite;
+  background-size: 200%;
+}
+@keyframes navLineFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  cursor: auto;
+  position: relative;
+  padding-left: 14px;
+}
+.nav-logo span { color: var(--accent2); }
+.nav-logo::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent2);
+  box-shadow: 0 0 10px var(--accent2-glow), 0 0 20px var(--accent2-glow);
+  animation: logoPulse 2.5s ease-in-out infinite;
+}
+@keyframes logoPulse {
+  0%,100% { transform: translateY(-50%) scale(1); box-shadow: 0 0 8px var(--accent2-glow); }
+  50% { transform: translateY(-50%) scale(1.25); box-shadow: 0 0 20px var(--accent2-glow), 0 0 40px rgba(0,245,200,0.2); }
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  padding: 7px 17px;
+  border-radius: 8px;
+  position: relative;
+  transition: color 0.25s, background 0.25s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 3px; left: 50%; right: 50%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 1px;
+  transition: left 0.35s var(--ease-out), right 0.35s var(--ease-out);
+}
+.nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+.nav-links a:hover::after,
+.nav-links a.active::after { left: 17px; right: 17px; }
+.nav-links a.active { color: var(--text); }
+
+.nav-cta {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  color: var(--accent2);
+  border: 1px solid rgba(0,245,200,0.3);
+  padding: 9px 24px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: auto;
+  letter-spacing: 0.05em;
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.nav-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.nav-cta:hover { color: #03050d; border-color: transparent; box-shadow: 0 0 24px var(--accent2-glow); }
+.nav-cta:hover::before { opacity: 1; }
+.nav-cta > * { position: relative; z-index: 1; }
+
+/* BUTTONS */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent), #3a6bff);
+  color: #fff;
+  border: none;
+  padding: 15px 42px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: auto;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.25) 50%, transparent 80%);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 44px var(--accent-glow), 0 0 0 1px rgba(79,127,255,0.25);
+}
+.btn-primary:hover::after { left: 160%; }
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-ghost {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+  border: 1px solid var(--glass-border);
+  padding: 14px 40px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: auto;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, transform 0.3s var(--ease-spring), box-shadow 0.3s, background 0.3s;
+}
+.btn-ghost:hover {
+  border-color: rgba(0,245,200,0.5);
+  background: rgba(0,245,200,0.05);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,245,200,0.1);
+}
+
+.btn-accent2 {
+  position: relative;
+  overflow: hidden;
+  background: var(--accent2);
+  color: #03050d;
+  border: none;
+  padding: 15px 42px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: auto;
+  letter-spacing: 0.02em;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s, filter 0.3s;
+}
+.btn-accent2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+  opacity: 1;
+}
+.btn-accent2:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 44px var(--accent2-glow);
+  filter: brightness(1.1);
+}
+
+/* GLASS CARD */
+.card {
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.35s, transform 0.35s var(--ease-spring), box-shadow 0.35s;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+}
+.card:hover {
+  border-color: var(--glass-border-hot);
+  transform: translateY(-7px);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+}
+
+/* INPUTS */
+.input-field {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(99,140,255,0.14);
+  border-radius: 12px;
+  padding: 13px 18px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+  backdrop-filter: blur(8px);
+}
+.input-field:focus {
+  border-color: var(--accent);
+  background: rgba(79,127,255,0.05);
+  box-shadow: 0 0 0 3px rgba(79,127,255,0.1);
+}
+.input-field::placeholder { color: var(--text-muted); }
+select.input-field { appearance: none; cursor: pointer; }
+.modal-overlay * {  }
+
+label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  margin-bottom: 44px;
+  letter-spacing: -0.01em;
+  position: relative;
+  display: inline-block;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px; left: 0;
+  width: 40px; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  animation: lineExpand 1s var(--ease-out) both;
+  animation-play-state: paused;
+}
+.section-title.visible::after { animation-play-state: running; }
+@keyframes lineExpand {
+  from { width: 0; }
+  to { width: 40px; }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 4px 12px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+.tag-blue { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(79,127,255,0.2); }
+.tag-green { background: var(--accent2-dim); color: var(--accent2); border: 1px solid rgba(0,245,200,0.2); }
+.tag-red { background: var(--accent3-dim); color: var(--accent3); border: 1px solid rgba(255,79,130,0.2); }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 32px; right: 32px;
+  background: rgba(10,17,40,0.95);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(0,245,200,0.3);
+  color: var(--text);
+  padding: 16px 26px 16px 22px;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.55), 0 0 20px rgba(0,245,200,0.08);
+  z-index: 9990;
+  opacity: 0;
+  transform: translateY(24px) scale(0.94);
+  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-spring);
+  pointer-events: none;
+  max-width: 340px;
+}
+.toast::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 18%; bottom: 18%;
+  width: 3px;
+  background: var(--accent2);
+  border-radius: 0 2px 2px 0;
+  box-shadow: 0 0 8px var(--accent2-glow);
+}
+.toast.show { opacity: 1; transform: translateY(0) scale(1); }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent), var(--accent2));
+  border-radius: 3px;
+}
+
+.page-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 108px 44px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer {
+  text-align: center;
+  padding: 44px 60px;
+  position: relative;
+  z-index: 1;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.footer::before {
+  content: '';
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99,140,255,0.2), var(--accent2-dim), transparent);
+  margin-bottom: 36px;
+}
+.footer-logo { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; color: var(--text); }
+.footer-logo span { color: var(--accent2); }
+
+/* REVEAL ON SCROLL */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-delay-5 { transition-delay: 0.40s; }
+
+/* GRID BG */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(79,127,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,127,255,0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .nav { padding: 0 18px; }
+  .nav-links { display: none; }
+  .page-wrap { padding: 88px 18px 60px; }
+  body { cursor: auto; }
+}
+
+/* ============================================================
+   HOME.CSS — NEXUS TRAVEL  |  ADVANCED CSS EDITION
+   Features: 3D globe rings, clip-path hero, parallax,
+   staggered text reveal, magnetic cards, aurora background,
+   floating particles, gradient mesh, tilt effects
+   ============================================================ */
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 120px 60px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* AURORA MESH BACKGROUND */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 55% at 75% 55%, rgba(79,127,255,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 25% 70%, rgba(0,245,200,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 35% 50% at 80% 20%, rgba(255,79,130,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 50% 100%, rgba(79,127,255,0.05) 0%, transparent 55%);
+  pointer-events: none;
+  animation: auroraFlow 12s ease-in-out infinite alternate;
+}
+@keyframes auroraFlow {
+  0% { opacity: 1; transform: scale(1) rotate(0deg); }
+  33% { opacity: 0.8; transform: scale(1.04) rotate(0.5deg); }
+  66% { opacity: 0.95; transform: scale(0.98) rotate(-0.5deg); }
+  100% { opacity: 1; transform: scale(1.02) rotate(0.3deg); }
+}
+
+/* GRID OVERLAY */
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(79,127,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,127,255,0.05) 1px, transparent 1px);
+  background-size: 70px 70px;
+  mask-image:
+    radial-gradient(ellipse 70% 70% at 70% 50%, black 20%, transparent 75%);
+  pointer-events: none;
+  animation: gridPan 30s linear infinite;
+}
+@keyframes gridPan {
+  from { background-position: 0 0; }
+  to { background-position: 70px 70px; }
+}
+
+/* HERO CONTENT */
+.hero-content {
+  max-width: 580px;
+  z-index: 2;
+  position: relative;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  background: rgba(0,245,200,0.08);
+  border: 1px solid rgba(0,245,200,0.22);
+  padding: 7px 18px;
+  border-radius: 50px;
+  margin-bottom: 32px;
+  backdrop-filter: blur(8px);
+  animation: badgeReveal 0.8s var(--ease-out) 0.1s both;
+  position: relative;
+  overflow: hidden;
+}
+.hero-badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(0,245,200,0.06), transparent);
+  animation: badgeShimmer 3s ease infinite;
+}
+@keyframes badgeShimmer {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+@keyframes badgeReveal {
+  from { opacity: 0; transform: translateY(12px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* HERO TITLE — staggered word reveal */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 6.5vw, 5.8rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 28px;
+  perspective: 800px;
+}
+.hero-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(50px) rotateX(-20deg);
+  animation: wordReveal 0.8s var(--ease-out) both;
+}
+.hero-word:nth-child(1) { animation-delay: 0.25s; }
+.hero-word:nth-child(2) { animation-delay: 0.38s; }
+.hero-word:nth-child(3) { animation-delay: 0.51s; }
+@keyframes wordReveal {
+  to { opacity: 1; transform: translateY(0) rotateX(0deg); }
+}
+
+/* ACCENT WORD with animated gradient + underline */
+.hero-title .accent {
+  display: inline-block;
+  background: linear-gradient(110deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientFlow 6s linear infinite;
+  position: relative;
+}
+.hero-title .accent::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: underlineGrow 0.6s var(--ease-out) 0.9s both;
+  box-shadow: 0 0 10px var(--accent2-glow);
+}
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+@keyframes underlineGrow {
+  to { transform: scaleX(1); }
+}
+
+/* HERO SUBTITLE */
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  line-height: 1.75;
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: fadeUp 0.7s var(--ease-out) 0.7s both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s var(--ease-out) 0.85s both;
+}
+
+/* SCROLL INDICATOR */
+.scroll-hint {
+  position: absolute;
+  bottom: 40px; left: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 0.7s var(--ease-out) 1.4s both;
+}
+.scroll-hint::before {
+  content: '';
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, transparent, var(--accent));
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%,100% { transform: scaleY(0.3); transform-origin: top; }
+  50% { transform: scaleY(1); }
+}
+
+/* 3D GLOBE VISUAL */
+.hero-visual {
+  position: relative;
+  width: 440px; height: 440px;
+  flex-shrink: 0;
+  z-index: 2;
+  perspective: 800px;
+  opacity: 0;
+  animation: globeReveal 1.2s var(--ease-out) 0.5s both;
+}
+@keyframes globeReveal {
+  from { opacity: 0; transform: scale(0.85) rotateY(15deg); }
+  to { opacity: 1; transform: scale(1) rotateY(0deg); }
+}
+
+/* RINGS — 3D planes */
+.globe-ring {
+  position: absolute;
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.r1 {
+  width: 440px; height: 440px;
+  border: 1px solid rgba(79,127,255,0.12);
+  animation: orbitTilt1 22s linear infinite;
+  box-shadow: 0 0 60px rgba(79,127,255,0.04) inset;
+}
+.r2 {
+  width: 320px; height: 320px;
+  border: 1px solid rgba(0,245,200,0.18);
+  animation: orbitTilt2 16s linear infinite;
+}
+.r3 {
+  width: 200px; height: 200px;
+  border: 1px dashed rgba(255,79,130,0.15);
+  animation: orbitTilt3 10s linear infinite;
+}
+.r4 {
+  width: 520px; height: 520px;
+  border: 1px solid rgba(79,127,255,0.05);
+  animation: orbitTilt1 35s linear infinite reverse;
+}
+
+@keyframes orbitTilt1 {
+  from { transform: translate(-50%,-50%) rotateZ(0deg) rotateX(72deg); }
+  to   { transform: translate(-50%,-50%) rotateZ(360deg) rotateX(72deg); }
+}
+@keyframes orbitTilt2 {
+  from { transform: translate(-50%,-50%) rotateZ(0deg) rotateX(55deg) rotateY(20deg); }
+  to   { transform: translate(-50%,-50%) rotateZ(360deg) rotateX(55deg) rotateY(20deg); }
+}
+@keyframes orbitTilt3 {
+  from { transform: translate(-50%,-50%) rotateZ(0deg) rotateX(40deg) rotateY(-15deg); }
+  to   { transform: translate(-50%,-50%) rotateZ(-360deg) rotateX(40deg) rotateY(-15deg); }
+}
+
+/* GLOBE CORE */
+.globe-core {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3a6fff, #060d28);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.4rem;
+  box-shadow:
+    0 0 0 1px rgba(79,127,255,0.3),
+    0 0 40px rgba(79,127,255,0.4),
+    0 0 80px rgba(79,127,255,0.15),
+    inset 0 2px 4px rgba(255,255,255,0.1);
+  z-index: 2;
+  animation: corePulse 4s ease-in-out infinite;
+}
+@keyframes corePulse {
+  0%,100% { box-shadow: 0 0 0 1px rgba(79,127,255,0.3), 0 0 40px rgba(79,127,255,0.4), 0 0 80px rgba(79,127,255,0.15); }
+  50% { box-shadow: 0 0 0 2px rgba(79,127,255,0.5), 0 0 60px rgba(79,127,255,0.6), 0 0 120px rgba(79,127,255,0.25); }
+}
+
+/* ORBIT DOTS */
+.orbit-dot {
+  position: absolute;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--text);
+  background: rgba(13,22,48,0.85);
+  border: 1px solid var(--glass-border);
+  padding: 5px 13px;
+  border-radius: 50px;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.d1 { top: 8%; left: 50%; transform: translateX(-50%); animation: dotFloat1 5s ease-in-out infinite; }
+.d2 { top: 50%; right: 2%; transform: translateY(-50%); animation: dotFloat2 5s ease-in-out infinite 1.25s; }
+.d3 { bottom: 8%; left: 50%; transform: translateX(-50%); animation: dotFloat1 5s ease-in-out infinite 2.5s; }
+.d4 { top: 50%; left: 2%; transform: translateY(-50%); animation: dotFloat2 5s ease-in-out infinite 0.75s; }
+
+@keyframes dotFloat1 {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-8px); }
+}
+@keyframes dotFloat2 {
+  0%,100% { transform: translateY(-50%) translateX(0); }
+  50% { transform: translateY(-50%) translateX(-6px); }
+}
+
+/* PARTICLE DOTS */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: particleFly var(--dur) var(--delay) ease-in-out infinite;
+}
+@keyframes particleFly {
+  0% { opacity: 0; transform: translateY(0) scale(0.5); }
+  20% { opacity: 0.7; }
+  80% { opacity: 0.4; }
+  100% { opacity: 0; transform: translateY(-80px) scale(0.2); }
+}
+
+/* FEATURES */
+.features {
+  padding: 80px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feat-card {
+  position: relative;
+  padding: 34px 28px;
+  border-radius: var(--radius);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px) saturate(130%);
+  overflow: hidden;
+  cursor: auto;
+  transition: transform 0.4s var(--ease-spring), border-color 0.35s, box-shadow 0.4s;
+}
+
+/* top edge glow line */
+.feat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--card-accent, var(--accent)), transparent);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+/* inner background glow on hover */
+.feat-card::after {
+  content: '';
+  position: absolute;
+  top: -60%; left: -30%;
+  width: 160%; height: 160%;
+  background: radial-gradient(ellipse at 50% 50%, var(--card-glow, rgba(79,127,255,0.08)), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+.feat-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: rgba(99,140,255,0.3);
+  box-shadow: 0 28px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(79,127,255,0.08);
+}
+.feat-card:hover::before { opacity: 1; }
+.feat-card:hover::after { opacity: 1; }
+
+.feat-card:nth-child(1) { --card-accent: var(--accent2); --card-glow: rgba(0,245,200,0.07); }
+.feat-card:nth-child(2) { --card-accent: var(--accent); --card-glow: rgba(79,127,255,0.07); }
+.feat-card:nth-child(3) { --card-accent: var(--accent3); --card-glow: rgba(255,79,130,0.07); }
+.feat-card:nth-child(4) { --card-accent: var(--accent); --card-glow: rgba(79,127,255,0.07); }
+.feat-card:nth-child(5) { --card-accent: var(--accent2); --card-glow: rgba(0,245,200,0.07); }
+.feat-card:nth-child(6) { --card-accent: #f5c842; --card-glow: rgba(245,200,66,0.06); }
+
+.feat-icon {
+  font-size: 2.4rem;
+  margin-bottom: 18px;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+  transition: transform 0.4s var(--ease-spring);
+}
+.feat-card:hover .feat-icon { transform: scale(1.15) rotate(-3deg); }
+
+.feat-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+.feat-card p {
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.feat-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent2);
+  background: var(--accent2-dim);
+  padding: 4px 12px;
+  border-radius: 50px;
+  border: 1px solid rgba(0,245,200,0.15);
+}
+
+/* DESTINATIONS */
+.destinations {
+  padding: 40px 60px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.dest-strip {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding-bottom: 14px;
+  padding-top: 8px;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+.dest-strip::-webkit-scrollbar { display: none; }
+
+.dest-card {
+  flex-shrink: 0;
+  width: 210px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: auto;
+  transition: transform 0.4s var(--ease-spring), border-color 0.3s, box-shadow 0.3s;
+  scroll-snap-align: start;
+  backdrop-filter: blur(16px);
+}
+.dest-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(0,245,200,0.3);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45), 0 0 0 1px rgba(0,245,200,0.06);
+}
+
+.dest-emoji {
+  height: 110px;
+  background: linear-gradient(135deg, rgba(13,22,48,0.8), rgba(6,11,24,0.9));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.2rem;
+  border-bottom: 1px solid var(--glass-border);
+  position: relative;
+  overflow: hidden;
+}
+.dest-emoji::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 120%, rgba(0,245,200,0.07), transparent 60%);
+}
+.dest-info { padding: 14px 16px; }
+.dest-info h4 {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: 4px;
+}
+.dest-info .price { color: var(--accent2); font-size: 0.82rem; font-weight: 700; margin-top: 5px; font-family: var(--font-display); }
+.dest-info .trend { color: var(--text-muted); font-size: 0.73rem; margin-top: 2px; }
+
+/* KEYFRAMES  */
+@keyframes spinRingFwd { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .hero { flex-direction: column; text-align: center; padding: 110px 32px 60px; gap: 50px; }
+  .hero-visual { width: 300px; height: 300px; }
+  .r1 { width: 300px; height: 300px; }
+  .r2 { width: 220px; height: 220px; }
+  .r3 { width: 140px; height: 140px; }
+  .r4 { width: 360px; height: 360px; }
+  .hero-actions { justify-content: center; }
+  .scroll-hint { left: 50%; transform: translateX(-50%); }
+  .features-grid { grid-template-columns: repeat(2,1fr); }
+  .features, .destinations { padding-left: 28px; padding-right: 28px; }
+}
+@media (max-width: 600px) {
+  .features-grid { grid-template-columns: 1fr; }
+}
+
+
+/* HERO SEARCH BAR */
+.hero-search-bar {
+  margin-top:28px; max-width:660px;
+  background:rgba(6,11,24,0.88);
+  backdrop-filter:blur(28px) saturate(160%);
+  border:1px solid rgba(99,140,255,0.35);
+  border-radius:22px; padding:20px 22px 18px;
+  box-shadow:0 24px 72px rgba(0,0,0,0.55);
+  position:relative;
+}
+.hero-search-bar::before {
+  content:'';position:absolute;top:0;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(79,127,255,0.5),transparent);
+}
+.hsb-modes { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; }
+.hsb-mode-btn {
+  display:flex; align-items:center; gap:5px; padding:7px 15px; border-radius:50px;
+  border:1px solid var(--glass-border); background:transparent; color:var(--text-muted);
+  font-family:var(--font-display); font-size:0.74rem; font-weight:700;
+  cursor: auto; letter-spacing:0.04em; transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.hsb-mode-btn.active-all     { border-color:rgba(255,255,255,0.45); background:rgba(255,255,255,0.07); color:#fff; }
+.hsb-mode-btn.active-flights { border-color:var(--accent);  background:rgba(79,127,255,0.13); color:var(--accent);  box-shadow:0 0 14px rgba(79,127,255,0.2); }
+.hsb-mode-btn.active-trains  { border-color:#f5c842; background:rgba(245,200,66,0.11); color:#f5c842; box-shadow:0 0 14px rgba(245,200,66,0.2); }
+.hsb-mode-btn.active-buses   { border-color:var(--accent2); background:rgba(0,245,200,0.1); color:var(--accent2); box-shadow:0 0 14px rgba(0,245,200,0.2); }
+.hsb-mode-btn.active-ships   { border-color:var(--accent3); background:rgba(255,79,130,0.11); color:var(--accent3); box-shadow:0 0 14px rgba(255,79,130,0.2); }
+.hsb-mode-btn:hover { border-color:rgba(255,255,255,0.25); color:var(--text); background:rgba(255,255,255,0.05); transform:translateY(-1px); }
+
+.hsb-row1 { display:grid; grid-template-columns:1fr 40px 1fr; gap:8px; align-items:end; margin-bottom:12px; }
+.hsb-field { display:flex; flex-direction:column; gap:4px; }
+.hsb-field label { font-size:0.62rem; font-weight:700; letter-spacing:0.09em; text-transform:uppercase; color:var(--text-muted); padding-left:4px; }
+.hsb-input {
+  background:rgba(255,255,255,0.055); border:1px solid rgba(99,140,255,0.25);
+  border-radius:11px; color:var(--text); padding:11px 15px;
+  font-family:var(--font-display); font-size:0.98rem; font-weight:700;
+  transition:border-color 0.25s,box-shadow 0.25s,background 0.25s; width:100%;
+}
+.hsb-input:focus { border-color:rgba(79,127,255,0.6); box-shadow:0 0 0 3px rgba(79,127,255,0.13); outline:none; background:rgba(255,255,255,0.07); }
+.hsb-input::placeholder { color:var(--text-muted); font-weight:400; font-size:0.82rem; font-family:var(--font-body); }
+.hsb-swap {
+  width:38px; height:38px; border-radius:50%;
+  background:rgba(79,127,255,0.1); border:1px solid rgba(79,127,255,0.28);
+  color:var(--accent); font-size:1rem; cursor: auto;
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1); align-self:end; margin-bottom:1px;
+}
+.hsb-swap:hover { background:rgba(79,127,255,0.22); transform:rotate(180deg) scale(1.12); }
+.hsb-row2 { display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; align-items:end; }
+.hsb-select {
+  background:rgba(255,255,255,0.04); border:1px solid rgba(99,140,255,0.2);
+  border-radius:11px; color:var(--text); padding:10px 12px;
+  font-family:var(--font-body); font-size:0.83rem; cursor: auto; width:100%;
+  transition:border-color 0.25s;
+}
+.hsb-select:focus { border-color:rgba(79,127,255,0.5); outline:none; }
+.hsb-select option { background:#060b18; }
+.hsb-btn {
+  padding:11px 22px; border:none; border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),#3060ff); color:#fff;
+  font-family:var(--font-display); font-weight:800; font-size:0.88rem;
+  cursor: auto; white-space:nowrap; position:relative; overflow:hidden;
+  transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;
+  box-shadow:0 6px 22px rgba(79,127,255,0.4); letter-spacing:0.03em;
+}
+.hsb-btn:hover { transform:translateY(-2px) scale(1.04); box-shadow:0 12px 36px rgba(79,127,255,0.55); }
+@media(max-width:640px){
+  .hsb-row1{grid-template-columns:1fr 38px 1fr;}
+  .hsb-row2{grid-template-columns:1fr 1fr;}
+  .hsb-btn{grid-column:1/-1;}
+}
+
+
+/* ===== SEARCH PAGE STYLES ===== */
+/* ============================================================
+   GLOBAL.CSS — NEXUS TRAVEL  |  ADVANCED CSS EDITION
+   ============================================================ */
+
+
+:root {
+  --bg: #03050d;
+  --bg2: #060b18;
+  --surface: rgba(255,255,255,0.032);
+  --surface-solid: #0c1428;
+  --surface2: rgba(255,255,255,0.055);
+  --glass: rgba(13, 22, 48, 0.55);
+  --glass-border: rgba(99,140,255,0.14);
+  --glass-border-hot: rgba(99,140,255,0.45);
+
+  --accent: #4f7fff;
+  --accent-dim: rgba(79,127,255,0.18);
+  --accent-glow: rgba(79,127,255,0.35);
+  --accent2: #00f5c8;
+  --accent2-dim: rgba(0,245,200,0.15);
+  --accent2-glow: rgba(0,245,200,0.3);
+  --accent3: #ff4f82;
+  --accent3-dim: rgba(255,79,130,0.15);
+  --accent3-glow: rgba(255,79,130,0.3);
+
+  --text: #dce8ff;
+  --text-muted: #5a6a9a;
+  --text-dim: #8898cc;
+
+  /* Aliases for backward compatibility */
+  --muted: #5a6a9a;
+  --border: rgba(99,140,255,0.14);
+  --surface: rgba(13, 22, 48, 0.55);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --radius: 18px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: auto;
+}
+
+/* CUSTOM CURSOR */
+
+
+body.cursor-hover 
+body.cursor-hover 
+
+/* GRAIN TEXTURE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -200%;
+  width: 400%; height: 400%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9997;
+  animation: grainShift 7s steps(9) infinite;
+}
+@keyframes grainShift {
+  0%   { transform: translate(0,0) }
+  11%  { transform: translate(-3%,-4%) }
+  22%  { transform: translate(4%,2%) }
+  33%  { transform: translate(-2%,5%) }
+  44%  { transform: translate(3%,-3%) }
+  55%  { transform: translate(-4%,4%) }
+  66%  { transform: translate(2%,-5%) }
+  77%  { transform: translate(-3%,2%) }
+  88%  { transform: translate(4%,3%) }
+  100% { transform: translate(0,0) }
+}
+
+/* AMBIENT GLOW */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 15%, rgba(79,127,255,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 45% at 85% 85%, rgba(0,245,200,0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at 65% 5%, rgba(255,79,130,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAV GLASSMORPHISM */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 52px;
+  height: 68px;
+  background: rgba(3,5,13,0.65);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border-bottom: 1px solid var(--glass-border);
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.nav.scrolled {
+  background: rgba(3,5,13,0.9);
+  box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+}
+/* animated bottom line */
+.nav::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), var(--accent3), transparent);
+  opacity: 0.3;
+  animation: navLineFlow 5s linear infinite;
+  background-size: 200%;
+}
+@keyframes navLineFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  cursor: auto;
+  position: relative;
+  padding-left: 14px;
+}
+.nav-logo span { color: var(--accent2); }
+.nav-logo::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent2);
+  box-shadow: 0 0 10px var(--accent2-glow), 0 0 20px var(--accent2-glow);
+  animation: logoPulse 2.5s ease-in-out infinite;
+}
+@keyframes logoPulse {
+  0%,100% { transform: translateY(-50%) scale(1); box-shadow: 0 0 8px var(--accent2-glow); }
+  50% { transform: translateY(-50%) scale(1.25); box-shadow: 0 0 20px var(--accent2-glow), 0 0 40px rgba(0,245,200,0.2); }
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  padding: 7px 17px;
+  border-radius: 8px;
+  position: relative;
+  transition: color 0.25s, background 0.25s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 3px; left: 50%; right: 50%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 1px;
+  transition: left 0.35s var(--ease-out), right 0.35s var(--ease-out);
+}
+.nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+.nav-links a:hover::after,
+.nav-links a.active::after { left: 17px; right: 17px; }
+.nav-links a.active { color: var(--text); }
+
+.nav-cta {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  color: var(--accent2);
+  border: 1px solid rgba(0,245,200,0.3);
+  padding: 9px 24px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: auto;
+  letter-spacing: 0.05em;
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.nav-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.nav-cta:hover { color: #03050d; border-color: transparent; box-shadow: 0 0 24px var(--accent2-glow); }
+.nav-cta:hover::before { opacity: 1; }
+.nav-cta > * { position: relative; z-index: 1; }
+
+/* BUTTONS */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent), #3a6bff);
+  color: #fff;
+  border: none;
+  padding: 15px 42px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: auto;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.25) 50%, transparent 80%);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 44px var(--accent-glow), 0 0 0 1px rgba(79,127,255,0.25);
+}
+.btn-primary:hover::after { left: 160%; }
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-ghost {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+  border: 1px solid var(--glass-border);
+  padding: 14px 40px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: auto;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, transform 0.3s var(--ease-spring), box-shadow 0.3s, background 0.3s;
+}
+.btn-ghost:hover {
+  border-color: rgba(0,245,200,0.5);
+  background: rgba(0,245,200,0.05);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,245,200,0.1);
+}
+
+.btn-accent2 {
+  position: relative;
+  overflow: hidden;
+  background: var(--accent2);
+  color: #03050d;
+  border: none;
+  padding: 15px 42px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: auto;
+  letter-spacing: 0.02em;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s, filter 0.3s;
+}
+.btn-accent2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+  opacity: 1;
+}
+.btn-accent2:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 44px var(--accent2-glow);
+  filter: brightness(1.1);
+}
+
+/* GLASS CARD */
+.card {
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.35s, transform 0.35s var(--ease-spring), box-shadow 0.35s;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+}
+.card:hover {
+  border-color: var(--glass-border-hot);
+  transform: translateY(-7px);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+}
+
+/* INPUTS */
+.input-field {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(99,140,255,0.14);
+  border-radius: 12px;
+  padding: 13px 18px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+  backdrop-filter: blur(8px);
+}
+.input-field:focus {
+  border-color: var(--accent);
+  background: rgba(79,127,255,0.05);
+  box-shadow: 0 0 0 3px rgba(79,127,255,0.1);
+}
+.input-field::placeholder { color: var(--text-muted); }
+select.input-field { appearance: none; cursor: pointer; }
+
+label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  margin-bottom: 44px;
+  letter-spacing: -0.01em;
+  position: relative;
+  display: inline-block;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px; left: 0;
+  width: 40px; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  animation: lineExpand 1s var(--ease-out) both;
+  animation-play-state: paused;
+}
+.section-title.visible::after { animation-play-state: running; }
+@keyframes lineExpand {
+  from { width: 0; }
+  to { width: 40px; }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 4px 12px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+.tag-blue { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(79,127,255,0.2); }
+.tag-green { background: var(--accent2-dim); color: var(--accent2); border: 1px solid rgba(0,245,200,0.2); }
+.tag-red { background: var(--accent3-dim); color: var(--accent3); border: 1px solid rgba(255,79,130,0.2); }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 32px; right: 32px;
+  background: rgba(10,17,40,0.95);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(0,245,200,0.3);
+  color: var(--text);
+  padding: 16px 26px 16px 22px;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.55), 0 0 20px rgba(0,245,200,0.08);
+  z-index: 9990;
+  opacity: 0;
+  transform: translateY(24px) scale(0.94);
+  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-spring);
+  pointer-events: none;
+  max-width: 340px;
+}
+.toast::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 18%; bottom: 18%;
+  width: 3px;
+  background: var(--accent2);
+  border-radius: 0 2px 2px 0;
+  box-shadow: 0 0 8px var(--accent2-glow);
+}
+.toast.show { opacity: 1; transform: translateY(0) scale(1); }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent), var(--accent2));
+  border-radius: 3px;
+}
+
+.page-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 108px 44px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer {
+  text-align: center;
+  padding: 44px 60px;
+  position: relative;
+  z-index: 1;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.footer::before {
+  content: '';
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99,140,255,0.2), var(--accent2-dim), transparent);
+  margin-bottom: 36px;
+}
+.footer-logo { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; color: var(--text); }
+.footer-logo span { color: var(--accent2); }
+
+/* REVEAL ON SCROLL */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-delay-5 { transition-delay: 0.40s; }
+
+/* GRID BG */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(79,127,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,127,255,0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .nav { padding: 0 18px; }
+  .nav-links { display: none; }
+  .page-wrap { padding: 88px 18px 60px; }
+  body { cursor: auto; }
+}
+
+
+/* ===== SEARCH / BOOKING PAGE ===== */
+.search-hero {
+  background: rgba(6,11,24,0.85);
+  backdrop-filter: blur(28px) saturate(160%);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 26px 52px 22px;
+  position: sticky; top: 62px; z-index: 50;
+}
+.search-hero h1 {
+  font-family:var(--font-display); font-size:1.5rem; font-weight:800;
+  margin-bottom:18px; display:flex; align-items:center; gap:10px;
+}
+
+/* MODE TABS */
+.mode-tabs { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+.mode-tab {
+  display:flex; align-items:center; gap:7px; padding:9px 20px;
+  border-radius:50px; border:1px solid var(--glass-border);
+  background:transparent; color:var(--text-muted);
+  font-family:var(--font-display); font-size:0.82rem; font-weight:700;
+  cursor: auto; letter-spacing:0.04em;
+  transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative; overflow:hidden;
+}
+.mode-tab::before {
+  content:''; position:absolute; inset:0; opacity:0;
+  transition:opacity 0.3s; border-radius:inherit;
+}
+.mode-tab[data-mode="all"]::before     { background:linear-gradient(135deg,rgba(255,255,255,0.08),transparent); }
+.mode-tab[data-mode="flights"]::before { background:linear-gradient(135deg,rgba(79,127,255,0.2),transparent); }
+.mode-tab[data-mode="trains"]::before  { background:linear-gradient(135deg,rgba(245,200,66,0.2),transparent); }
+.mode-tab[data-mode="buses"]::before   { background:linear-gradient(135deg,rgba(0,245,200,0.2),transparent); }
+.mode-tab[data-mode="ships"]::before   { background:linear-gradient(135deg,rgba(255,79,130,0.2),transparent); }
+.mode-tab[data-mode="all"].active     { border-color:rgba(255,255,255,0.45); color:#fff; }
+.mode-tab[data-mode="flights"].active { border-color:var(--accent);  color:var(--accent);  box-shadow:0 0 18px rgba(79,127,255,0.25); }
+.mode-tab[data-mode="trains"].active  { border-color:#f5c842; color:#f5c842; box-shadow:0 0 18px rgba(245,200,66,0.25); }
+.mode-tab[data-mode="buses"].active   { border-color:var(--accent2); color:var(--accent2); box-shadow:0 0 18px rgba(0,245,200,0.25); }
+.mode-tab[data-mode="ships"].active   { border-color:var(--accent3); color:var(--accent3); box-shadow:0 0 18px rgba(255,79,130,0.25); }
+.mode-tab.active::before { opacity:1; }
+.mode-tab:hover:not(.active) { border-color:rgba(255,255,255,0.2); color:var(--text); transform:translateY(-2px); }
+
+/* SEARCH FORM */
+.search-form { display:grid; grid-template-columns:1fr 1fr 155px 130px 130px auto; gap:11px; align-items:end; }
+.field { display:flex; flex-direction:column; gap:4px; }
+.field label { font-size:0.68rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); }
+.input-field {
+  background:rgba(255,255,255,0.04); border:1px solid var(--glass-border);
+  border-radius:11px; color:var(--text); padding:11px 15px;
+  font-family:var(--font-body); font-size:0.88rem;
+  transition:border-color 0.25s, box-shadow 0.25s;
+}
+.input-field:focus { border-color:rgba(79,127,255,0.5); box-shadow:0 0 0 3px rgba(79,127,255,0.1); outline:none; }
+.input-field::placeholder { color:var(--text-muted); }
+select.input-field option { background:#060b18; }
+
+.search-btn {
+  position:relative; overflow:hidden;
+  background:linear-gradient(135deg,var(--accent),#3060ff); color:#fff;
+  border:none; padding:12px 26px; border-radius:11px;
+  font-family:var(--font-display); font-weight:700; font-size:0.88rem;
+  cursor: auto; white-space:nowrap;
+  transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+  box-shadow:0 6px 22px rgba(79,127,255,0.35);
+}
+.search-btn:hover { transform:translateY(-2px) scale(1.03); box-shadow:0 12px 36px rgba(79,127,255,0.5); }
+
+/* RESULTS WRAPPER */
+.results-wrap { max-width:1280px; margin:0 auto; padding:28px 44px 80px; }
+
+/* LIVE BAR */
+.live-bar {
+  display:flex; align-items:center; gap:12px; padding:12px 20px;
+  margin-bottom:22px; border-radius:14px;
+  border:1px solid rgba(0,245,200,0.2); background:rgba(0,245,200,0.04);
+  font-size:0.84rem;
+}
+.live-dot {
+  width:8px; height:8px; border-radius:50%; background:var(--accent2); flex-shrink:0;
+  animation:livepulse 1.6s ease-in-out infinite;
+}
+@keyframes livepulse {
+  0%,100%{box-shadow:0 0 6px var(--accent2);}
+  50%{box-shadow:0 0 18px var(--accent2),0 0 32px rgba(0,245,200,0.2);}
+}
+.live-bar strong{color:var(--accent2);} .live-bar span{color:var(--text-dim);}
+.live-time{margin-left:auto;font-family:var(--font-display);font-weight:700;font-variant-numeric:tabular-nums;}
+
+/* STATS STRIP */
+.stats-strip { display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+.stat-pill {
+  background:var(--glass); backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border); border-radius:50px;
+  padding:6px 16px; font-size:0.78rem; display:flex; gap:7px; align-items:center;
+}
+.stat-pill strong{font-family:var(--font-display);font-weight:700;}
+
+.results-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.results-header h2 { font-family:var(--font-display); font-size:1.05rem; font-weight:700; }
+.sort-select {
+  background:rgba(255,255,255,0.04); border:1px solid var(--glass-border);
+  border-radius:10px; color:var(--text); font-family:var(--font-body);
+  font-size:0.82rem; padding:7px 13px; cursor: auto;
+}
+.sort-select:focus{border-color:var(--accent);outline:none;}
+
+/* SECTION DIVIDER */
+.section-divider {
+  display:flex; align-items:center; gap:12px; margin:28px 0 14px;
+  font-family:var(--font-display); font-size:0.76rem; font-weight:700;
+  letter-spacing:0.1em; text-transform:uppercase;
+}
+.section-divider .sd-line{flex:1;height:1px;background:var(--glass-border);}
+.section-divider .sd-label{
+  display:flex;align-items:center;gap:8px;padding:5px 15px;
+  border-radius:50px;border:1px solid var(--glass-border);
+  background:var(--glass);backdrop-filter:blur(10px);white-space:nowrap;
+}
+
+/* ── TRANSPORT CARD ── */
+.tcard {
+  background:var(--glass); backdrop-filter:blur(20px) saturate(140%);
+  border:1px solid var(--glass-border); border-radius:16px;
+  padding:18px 22px; margin-bottom:9px;
+  display:grid; grid-template-columns:44px 1fr auto auto auto auto;
+  gap:18px; align-items:center;
+  position:relative; overflow:hidden; cursor: auto;
+  transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1), border-color 0.3s, box-shadow 0.3s;
+  animation:cardin 0.38s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes cardin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.tcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent);
+}
+.tcard::after{
+  content:'';position:absolute;left:0;top:18%;bottom:18%;width:3px;
+  border-radius:0 2px 2px 0;opacity:0;transition:opacity 0.3s;
+}
+.tcard:hover{transform:translateX(5px);}
+.tcard:hover::after{opacity:1;}
+
+.tcard.flight::after{background:var(--accent);box-shadow:0 0 10px rgba(79,127,255,0.6);}
+.tcard.flight:hover{border-color:rgba(79,127,255,0.4);box-shadow:0 8px 36px rgba(0,0,0,0.4),-3px 0 0 var(--accent);}
+.tcard.train::after{background:#f5c842;box-shadow:0 0 10px rgba(245,200,66,0.6);}
+.tcard.train:hover{border-color:rgba(245,200,66,0.4);box-shadow:0 8px 36px rgba(0,0,0,0.4),-3px 0 0 #f5c842;}
+.tcard.bus::after{background:var(--accent2);box-shadow:0 0 10px rgba(0,245,200,0.6);}
+.tcard.bus:hover{border-color:rgba(0,245,200,0.35);box-shadow:0 8px 36px rgba(0,0,0,0.4),-3px 0 0 var(--accent2);}
+.tcard.ship::after{background:var(--accent3);box-shadow:0 0 10px rgba(255,79,130,0.6);}
+.tcard.ship:hover{border-color:rgba(255,79,130,0.4);box-shadow:0 8px 36px rgba(0,0,0,0.4),-3px 0 0 var(--accent3);}
+
+/* MODE ICON BADGE */
+.mode-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0;
+}
+.flight .mode-icon{background:rgba(79,127,255,0.12);border:1px solid rgba(79,127,255,0.25);}
+.train  .mode-icon{background:rgba(245,200,66,0.1); border:1px solid rgba(245,200,66,0.25);}
+.bus    .mode-icon{background:rgba(0,245,200,0.1);  border:1px solid rgba(0,245,200,0.25);}
+.ship   .mode-icon{background:rgba(255,79,130,0.1); border:1px solid rgba(255,79,130,0.25);}
+
+/* ROUTE */
+.route-row{display:flex;align-items:center;gap:12px;}
+.rstation{text-align:center;min-width:65px;}
+.rstation .rcode{font-family:var(--font-display);font-size:1.35rem;font-weight:800;line-height:1;}
+.rstation .rtime{font-size:0.83rem;color:var(--text-dim);margin-top:3px;font-variant-numeric:tabular-nums;}
+.rstation .rname{font-size:0.62rem;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px;}
+.rmid{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:70px;}
+.rmid .rdur{font-size:0.68rem;color:var(--text-muted);}
+.rmid .rline{width:100%;height:1.5px;position:relative;margin:2px 0;}
+.flight .rline{background:linear-gradient(90deg,rgba(79,127,255,0.7),rgba(79,127,255,0.1));}
+.train  .rline{background:repeating-linear-gradient(90deg,#f5c842 0,#f5c842 9px,transparent 9px,transparent 14px);}
+.bus    .rline{background:linear-gradient(90deg,rgba(0,245,200,0.7),rgba(0,245,200,0.1));}
+.ship   .rline{background:linear-gradient(90deg,rgba(255,79,130,0.7),rgba(255,79,130,0.1));}
+.rmid .rstops{font-size:0.63rem;color:var(--text-muted);}
+
+/* OPERATOR */
+.op-block{text-align:center;min-width:98px;}
+.op-block .op-name{font-family:var(--font-display);font-size:0.86rem;font-weight:700;}
+.op-block .op-num{font-size:0.7rem;color:var(--text-muted);margin-top:2px;}
+.op-block .op-cls{font-size:0.63rem;padding:3px 9px;border-radius:50px;display:inline-block;margin-top:4px;}
+.flight .op-cls{background:rgba(79,127,255,0.12);color:var(--accent);}
+.train  .op-cls{background:rgba(245,200,66,0.1); color:#f5c842;}
+.bus    .op-cls{background:rgba(0,245,200,0.1);  color:var(--accent2);}
+.ship   .op-cls{background:rgba(255,79,130,0.1); color:var(--accent3);}
+.op-block .platform{font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:5px;margin-top:4px;display:inline-block;letter-spacing:0.06em;text-transform:uppercase;}
+.flight .platform{background:rgba(79,127,255,0.15);color:var(--accent);}
+.train  .platform{background:rgba(245,200,66,0.15);color:#f5c842;}
+.bus    .platform{background:rgba(0,245,200,0.15);color:var(--accent2);}
+.ship   .platform{background:rgba(255,79,130,0.15);color:var(--accent3);}
+
+/* STATUS */
+.status-pill{display:inline-flex;align-items:center;gap:5px;font-size:0.66rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:5px 11px;border-radius:50px;white-space:nowrap;}
+.s-ontime  {background:rgba(0,245,200,0.1); color:var(--accent2);border:1px solid rgba(0,245,200,0.25);}
+.s-boarding{background:rgba(245,200,66,0.1);color:#f5c842;border:1px solid rgba(245,200,66,0.25);}
+.s-delayed {background:rgba(255,79,130,0.1);color:var(--accent3);border:1px solid rgba(255,79,130,0.25);}
+.s-departed{background:rgba(255,255,255,0.04);color:var(--text-muted);border:1px solid rgba(255,255,255,0.08);}
+
+/* PRICE */
+.price-col{text-align:right;min-width:92px;}
+.price-col .pamount{font-family:var(--font-display);font-size:1.65rem;font-weight:800;line-height:1;letter-spacing:-0.02em;}
+.flight .pamount{color:var(--accent);text-shadow:0 0 16px rgba(79,127,255,0.4);}
+.train  .pamount{color:#f5c842;text-shadow:0 0 16px rgba(245,200,66,0.35);}
+.bus    .pamount{color:var(--accent2);text-shadow:0 0 16px rgba(0,245,200,0.35);}
+.ship   .pamount{color:var(--accent3);text-shadow:0 0 16px rgba(255,79,130,0.35);}
+.price-col .pper{font-size:0.68rem;color:var(--text-muted);margin-top:2px;}
+.avail-bar{margin-top:7px;}
+.avail-lbl{font-size:0.6rem;color:var(--text-muted);margin-bottom:2px;}
+.avail-track{height:3px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden;}
+.avail-fill{height:100%;border-radius:2px;transition:width 0.7s ease;}
+.avail-hi{background:var(--accent2);} .avail-md{background:#f5c842;} .avail-lo{background:var(--accent3);}
+
+/* ACTION BUTTONS */
+.card-btns{display:flex;flex-direction:column;gap:7px;min-width:115px;}
+.card-btns button{
+  padding:9px 12px;border-radius:10px;border:none;
+  font-family:var(--font-display);font-size:0.72rem;font-weight:700;
+  cursor: auto;letter-spacing:0.04em;
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.btn-bk-flight{background:linear-gradient(135deg,var(--accent),#3060ff);color:#fff;box-shadow:0 4px 14px rgba(79,127,255,0.3);}
+.btn-bk-train {background:linear-gradient(135deg,#f5c842,#d4a800);color:#0a0c18;}
+.btn-bk-bus   {background:linear-gradient(135deg,var(--accent2),#00c8a8);color:#030810;}
+.btn-bk-ship  {background:linear-gradient(135deg,var(--accent3),#d4205e);color:#fff;}
+.btn-bk-flight:hover,.btn-bk-train:hover,.btn-bk-bus:hover,.btn-bk-ship:hover{transform:translateY(-2px) scale(1.03);}
+.btn-frz{background:transparent;border:1px solid var(--glass-border) !important;color:var(--text-muted);}
+.btn-frz:hover{border-color:var(--accent2) !important;color:var(--accent2);background:rgba(0,245,200,0.07);}
+
+/* ── BUS FREEZE PANEL (special) ── */
+.freeze-inline {
+  position:relative;
+  background:linear-gradient(135deg,rgba(0,245,200,0.06),rgba(13,22,48,0.8));
+  border:1px solid rgba(0,245,200,0.25);
+  border-radius:16px; padding:20px 24px; margin-bottom:9px;
+  display:grid; grid-template-columns:44px 1fr auto;
+  gap:18px; align-items:center;
+  animation:cardin 0.38s cubic-bezier(0.16,1,0.3,1) both;
+  overflow:hidden; cursor: auto;
+  transition:border-color 0.3s, box-shadow 0.3s;
+}
+.freeze-inline:hover{border-color:rgba(0,245,200,0.5);box-shadow:0 8px 36px rgba(0,245,200,0.08);}
+.freeze-inline::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,245,200,0.3),transparent);
+}
+.freeze-badge{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(0,245,200,0.12);border:1px solid rgba(0,245,200,0.3);
+  display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0;
+}
+.freeze-body .route-tag{
+  font-family:var(--font-display);font-size:1.05rem;font-weight:800;margin-bottom:4px;
+}
+.freeze-body .freeze-meta{
+  font-size:0.75rem;color:var(--text-dim);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;
+}
+.freeze-body .freeze-meta span strong{color:var(--text);}
+.freeze-body .freeze-price{
+  font-family:var(--font-display);font-size:1.6rem;font-weight:800;
+  color:var(--accent2);text-shadow:0 0 16px rgba(0,245,200,0.35);
+  display:inline-flex;align-items:baseline;gap:6px;
+}
+.freeze-body .freeze-price .per{font-size:0.75rem;font-weight:400;color:var(--text-muted);}
+.freeze-actions{display:flex;flex-direction:column;gap:8px;min-width:138px;}
+.btn-freeze-now{
+  padding:12px 16px;border-radius:11px;border:none;
+  background:linear-gradient(135deg,var(--accent2),#00c8a8);color:#030810;
+  font-family:var(--font-display);font-size:0.78rem;font-weight:700;
+  cursor: auto;letter-spacing:0.04em;
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 4px 18px rgba(0,245,200,0.3);
+}
+.btn-freeze-now:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 28px rgba(0,245,200,0.45);}
+.btn-book-bus-alt{
+  padding:10px 16px;border-radius:11px;
+  background:transparent;border:1px solid var(--glass-border);color:var(--text-muted);
+  font-family:var(--font-display);font-size:0.72rem;font-weight:700;
+  cursor: auto;letter-spacing:0.04em;
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.btn-book-bus-alt:hover{border-color:var(--accent2);color:var(--accent2);background:rgba(0,245,200,0.07);}
+.freeze-tiers{display:flex;gap:8px;margin:8px 0;}
+.ftier{
+  flex:1;text-align:center;padding:8px;border-radius:10px;
+  border:1px solid var(--glass-border);background:rgba(255,255,255,0.03);
+  cursor: auto;transition:all 0.25s;
+}
+.ftier:hover,.ftier.active{border-color:var(--accent2);background:rgba(0,245,200,0.08);}
+.ftier .fp{font-family:var(--font-display);font-weight:800;font-size:0.9rem;color:var(--accent2);}
+.ftier .fl{font-size:0.62rem;color:var(--text-muted);}
+.freeze-timer-label{
+  font-size:0.68rem;color:var(--text-muted);
+  display:flex;align-items:center;gap:6px;margin-top:4px;
+}
+.freeze-timer-label::before{
+  content:'⏱';
+}
+
+/* BOOKING MODAL */
+.fp-box{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:20px;
+  padding:32px 28px;
+  width:100%;
+  max-width:420px;
+  position:relative;
+  max-height:90vh;
+  overflow-y:auto;
+}
+#freezePayModal.open{ opacity:1; pointer-events:all; }
+
+.modal-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:rgba(3,5,13,0.85);backdrop-filter:blur(18px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{
+  background:var(--bg2);border:1px solid var(--glass-border-hot);
+  border-radius:24px;padding:36px;width:min(520px,92vw);
+  position:relative;
+  max-height:90vh;overflow-y:auto;
+  transform:translateY(30px) scale(0.97);
+  transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 40px 100px rgba(0,0,0,0.7);
+}
+.modal-overlay.open .modal-box{transform:translateY(0) scale(1);}
+.modal-box h2{font-family:var(--font-display);font-size:1.25rem;font-weight:800;margin-bottom:6px;}
+.modal-box .modal-sub{font-size:0.85rem;color:var(--text-dim);margin-bottom:24px;}
+.modal-close{
+  position:absolute;top:18px;right:20px;
+  background:rgba(255,255,255,0.06);border:none;border-radius:50%;
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  color:var(--text-muted);cursor: auto;font-size:1.1rem;
+  transition:background 0.2s,color 0.2s;
+}
+.modal-close:hover{background:rgba(255,79,130,0.15);color:var(--accent3);}
+.modal-route{
+  display:flex;align-items:center;gap:16px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);
+  border-radius:14px;padding:16px 20px;margin-bottom:20px;
+}
+.modal-route .mc{font-family:var(--font-display);font-size:1.3rem;font-weight:800;}
+.modal-route .mt{font-size:0.8rem;color:var(--text-dim);}
+.modal-route .mm{flex:1;text-align:center;font-size:0.75rem;color:var(--text-muted);}
+.modal-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
+.modal-field label{font-size:0.7rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:5px;}
+.modal-field input, .modal-field select{
+  width:100%;background:rgba(255,255,255,0.04);
+  border:1px solid var(--glass-border);border-radius:10px;
+  color:var(--text);padding:10px 14px;
+  font-family:var(--font-body);font-size:0.88rem;
+}
+.modal-field input:focus, .modal-field select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(79,127,255,0.1);}
+.modal-total{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,0.03);border-radius:12px;padding:14px 18px;
+  margin-bottom:20px;border:1px solid var(--glass-border);
+}
+.modal-total .tl{font-size:0.8rem;color:var(--text-muted);}
+.modal-total .tv{font-family:var(--font-display);font-size:1.4rem;font-weight:800;}
+.btn-confirm-book{
+  width:100%;padding:16px;border:none;border-radius:12px;
+  font-family:var(--font-display);font-size:0.95rem;font-weight:700;
+  cursor: auto;letter-spacing:0.04em;
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.btn-confirm-book.flight-book{background:linear-gradient(135deg,var(--accent),#3060ff);color:#fff;box-shadow:0 6px 24px rgba(79,127,255,0.4);}
+.btn-confirm-book.train-book {background:linear-gradient(135deg,#f5c842,#d4a800);color:#0a0c18;}
+.btn-confirm-book.ship-book  {background:linear-gradient(135deg,var(--accent3),#d4205e);color:#fff;}
+.btn-confirm-book:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,0,0,0.3);}
+.success-state{text-align:center;padding:20px 0;}
+.success-state .s-icon{font-size:3rem;margin-bottom:12px;}
+.success-state h3{font-family:var(--font-display);font-size:1.2rem;font-weight:800;color:var(--accent2);margin-bottom:8px;}
+.success-state p{font-size:0.88rem;color:var(--text-dim);}
+
+@media(max-width:1100px){.search-form{grid-template-columns:1fr 1fr;}}
+@media(max-width:900px){
+  .tcard{grid-template-columns:44px 1fr;flex-wrap:wrap;}
+  .freeze-inline{grid-template-columns:44px 1fr;}
+  .results-wrap{padding:16px 18px 60px;}
+  .search-hero{padding:18px;}
+}
+@media(max-width:600px){.search-form{grid-template-columns:1fr;}.modal-fields{grid-template-columns:1fr;}}
+
+
+/* ===== SPA STYLES ===== */
+#page-index { display: block; }
+#page-search { display: none; }
+
+/* ===== AUTH PAGES ===== */
+.nav-login-btn {
+  background: transparent;
+  border: 1px solid var(--glass-border-hot);
+  color: var(--text);
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  cursor: auto;
+  transition: all 0.3s;
+}
+.nav-login-btn:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#page-login, #page-register {
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(79,127,255,0.12) 0%, transparent 70%);
+}
+.auth-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  animation: authIn 0.5s var(--ease-out) both;
+}
+@keyframes authIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.auth-glow {
+  position: absolute;
+  top: -80px; left: 50%; transform: translateX(-50%);
+  width: 300px; height: 200px;
+  background: radial-gradient(ellipse, rgba(79,127,255,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+.auth-logo {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0.08em;
+  text-align: center;
+  margin-bottom: 28px;
+}
+.auth-logo span { color: var(--accent2); }
+.auth-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  margin: 0 0 6px;
+}
+.auth-sub {
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 0.88rem;
+  margin: 0 0 28px;
+}
+.auth-fields { display: grid; gap: 16px; margin-bottom: 24px; }
+.auth-field label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.auth-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--accent), #6f9fff);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: auto;
+  transition: all 0.3s var(--ease-spring);
+  letter-spacing: 0.03em;
+}
+.auth-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(79,127,255,0.45); }
+.auth-btn:active { transform: scale(0.98); }
+.auth-switch {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 20px;
+}
+.auth-switch a { color: var(--accent2); text-decoration: none; font-weight: 600; }
+.auth-switch a:hover { text-decoration: underline; }
+.auth-user-badge {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  color: var(--accent);
+  cursor: auto;
+}
+  </style>
+</head>
+<body>
+  <div id="page-index">
+
+  <nav class="nav">
+    <div class="nav-logo" onclick="showPage('index')" style="cursor: auto">NEXUS<span>TRAVEL</span></div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('index');return false;">Home</a></li>
+      <li><a href="#" onclick="showPage('search');return false;">Book Travel</a></li>
+      <li><a href="#" onclick="showToast('Select a trip below and click 🔒 Freeze to lock its price');return false;">Price Freeze</a></li>
+      <li><a href="#" onclick="showPage('planner');return false;">AI Planner</a></li>
+      <li><a href="#" onclick="showPage('dashboard');return false;">Dashboard</a></li>
+    </ul>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <button class="nav-login-btn" onclick="showPage('login')">Login</button>
+      <button class="nav-cta" onclick="showPage('search')">Book Now</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-particles"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span>✦</span> AI-Powered Travel Intelligence</div>
+      <h1 class="hero-title">
+        <span class="hero-word">Travel</span><br/>
+        <span class="hero-word accent">Beyond</span><br/>
+        <span class="hero-word">Tomorrow</span>
+      </h1>
+      <p class="hero-sub">Smart booking. Price protection. AI itineraries.<br/>The future of travel is here.</p>
+
+      <div class="hero-search-bar">
+        <!-- Transport mode pills -->
+        <div class="hsb-modes">
+          <button class="hsb-mode-btn active-all"  data-m="all">🌐 All</button>
+          <button class="hsb-mode-btn" data-m="flights">✈️ Flights</button>
+          <button class="hsb-mode-btn" data-m="trains">🚆 Trains</button>
+          <button class="hsb-mode-btn" data-m="buses">🚌 Buses</button>
+          <button class="hsb-mode-btn" data-m="ships">🚢 Ships</button>
+        </div>
+        <!-- From / To -->
+        <div class="hsb-row1">
+          <div class="hsb-field">
+            <label>From</label>
+            <input id="hsbFrom" class="hsb-input" placeholder="DEL — New Delhi" autocomplete="off"/>
+          </div>
+          <button class="hsb-swap" id="hsbSwap">⇄</button>
+          <div class="hsb-field">
+            <label>To</label>
+            <input id="hsbTo" class="hsb-input" placeholder="BOM — Mumbai" autocomplete="off"/>
+          </div>
+        </div>
+        <!-- Date / Pax / Class / Search -->
+        <div class="hsb-row2">
+          <div class="hsb-field">
+            <label>Date</label>
+            <input id="hsbDate" type="date" class="hsb-select"/>
+          </div>
+          <div class="hsb-field">
+            <label>Passengers</label>
+            <select id="hsbPax" class="hsb-select">
+              <option value="1">1 Passenger</option>
+              <option value="2">2 Passengers</option>
+              <option value="3">3 Passengers</option>
+              <option value="4">4 Passengers</option>
+              <option value="5">5+ Passengers</option>
+            </select>
+          </div>
+          <div class="hsb-field">
+            <label>Class</label>
+            <select id="hsbCls" class="hsb-select">
+              <option>All Classes</option>
+              <option>Economy</option>
+              <option>Business</option>
+              <option>First Class</option>
+            </select>
+          </div>
+          <a href="#" onclick="showPage('search');return false;" class="hsb-btn" id="hsbSearch" style="text-decoration:none;display:flex;align-items:center;justify-content:center;">🔍 Search</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hero-visual">
+      <div class="globe-ring r1"></div>
+      <div class="globe-ring r2"></div>
+      <div class="globe-ring r3"></div>
+      <div class="globe-ring r4"></div>
+      <div class="globe-core"><span>✈</span></div>
+      <div class="orbit-dot d1">NYC</div>
+      <div class="orbit-dot d2">DXB</div>
+      <div class="orbit-dot d3">TYO</div>
+      <div class="orbit-dot d4">LON</div>
+    </div>
+    <div class="scroll-hint">Scroll to explore</div>
+  </section>
+
+  <section class="features">
+    <h2 class="section-title reveal">Unique Features</h2>
+    <div class="features-grid">
+      <div class="feat-card reveal reveal-delay-1" onclick="showToast('Select a trip below and click 🔒 Freeze to lock its price')">
+        <div class="feat-icon">🔒</div><h3>24-Hr Price Freeze</h3>
+        <p>Lock today's price. Pay tomorrow. Never lose a deal again.</p>
+        <span class="feat-tag">EXCLUSIVE</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-2" onclick="showPage('planner')">
+        <div class="feat-icon">🧠</div><h3>AI Trip Planner</h3>
+        <p>Describe your dream trip and our AI builds a full itinerary instantly.</p>
+        <span class="feat-tag">AI POWERED</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-icon">📊</div><h3>Price Predictor</h3>
+        <p>ML-based fare forecasting tells you the best time to book.</p>
+        <span class="feat-tag">SMART</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-icon">🌐</div><h3>Multi-Currency Wallet</h3>
+        <p>Pay in any currency. Live FX rates. Zero hidden charges.</p>
+        <span class="feat-tag">GLOBAL</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-2" onclick="showPage('dashboard')">
+        <div class="feat-icon">🗺️</div><h3>Live Trip Tracker</h3>
+        <p>Real-time flight status, gate updates, and delay alerts.</p>
+        <span class="feat-tag">LIVE</span>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-icon">♻️</div><h3>Carbon Offset</h3>
+        <p>Auto-calculate your trip's footprint and offset with one click.</p>
+        <span class="feat-tag">ECO</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="destinations">
+    <h2 class="section-title">Hot Right Now</h2>
+    <div class="dest-strip" id="destStrip"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">NEXUS<span>TRAVEL</span></div>
+    <p>© 2025 NexusTravel. Future Ready Booking System.</p>
+  </footer>
+
+  <script>/* ============================================================
+   GLOBAL.JS — NEXUS TRAVEL  |  ADVANCED EDITION
+   Custom cursor, scroll reveal, magnetic buttons,
+   particles, nav scroll state, scroll reveal observer
+   ============================================================ */
+
+// ── CUSTOM CURSOR ──
+(function() {
+  const cursor = document.createElement('div');
+  cursor.id = 'cursor';
+  const ring = document.createElement('div');
+  ring.id = 'cursor-ring';
+  document.body.appendChild(cursor);
+  document.body.appendChild(ring);
+
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+    cursor.style.opacity = '1';
+    ring.style.opacity = '1';
+  });
+
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  const HOVER_SEL = 'a,button,.feat-card,.dest-card,.flight-card,.tier-card,.chip,.freeze-item,.trip-item,.stat-card,.dash-card,.nav-cta,.search-tab,.currency-row,.step';
+  document.addEventListener('mouseover', e => { if(e.target.closest(HOVER_SEL)) document.body.classList.add('cursor-hover'); });
+  document.addEventListener('mouseout',  e => { if(e.target.closest(HOVER_SEL)) document.body.classList.remove('cursor-hover'); });
+  document.documentElement.addEventListener('mouseleave', () => { cursor.style.opacity='0'; ring.style.opacity='0'; });
+  document.documentElement.addEventListener('mouseenter', () => { cursor.style.opacity='1'; ring.style.opacity='1'; });
+})();
+
+// ── NAV SCROLL STATE ──
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.nav');
+  if (nav) nav.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+// ── SCROLL REVEAL ──
+function initScrollReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+}
+
+// ── SECTION TITLE LINE ANIMATION ──
+function initTitleLines() {
+  document.querySelectorAll('.section-title').forEach(el => {
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { el.classList.add('visible'); io.unobserve(el); }
+    }, { threshold: 0.3 });
+    io.observe(el);
+  });
+}
+
+// ── HERO PARTICLES ──
+function spawnParticles(container) {
+  if (!container) return;
+  const colors = ['#4f7fff', '#00f5c8', '#ff4f82', '#7b9fff', '#00c8a8'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 3 + 1.2;
+    const dur  = (4 + Math.random() * 6).toFixed(1);
+    const delay = (Math.random() * 6).toFixed(1);
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    p.style.cssText = [
+      'position:absolute',
+      'border-radius:50%',
+      `width:${size}px`,
+      `height:${size}px`,
+      `background:${color}`,
+      `left:${(Math.random() * 100).toFixed(1)}%`,
+      `top:${(40 + Math.random() * 55).toFixed(1)}%`,
+      `box-shadow:0 0 ${size * 3}px ${color}`,
+      `opacity:0`,
+      `animation:particleFly ${dur}s ${delay}s ease-in-out infinite`
+    ].join(';');
+    container.appendChild(p);
+  }
+}
+
+// ── STORAGE HELPERS ──
+const Store = {
+  get(k) {
+    try { return JSON.parse(localStorage.getItem('nt_' + k)); } catch { return null; }
+  },
+  set(k, v) {
+    try { localStorage.setItem('nt_' + k, JSON.stringify(v)); } catch {}
+  },
+  del(k) {
+    try { localStorage.removeItem('nt_' + k); } catch {}
+  }
+};
+
+// ── TOAST ──
+function showToast(msg, type) {
+  type = type || 'success';
+  let t = document.getElementById('global-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'global-toast';
+    t.className = 'toast';
+    document.body.appendChild(t);
+  }
+  t.innerHTML = msg;
+  t.style.borderColor = type === 'error'
+    ? 'rgba(255,79,130,0.45)'
+    : 'rgba(0,245,200,0.35)';
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── FORMAT CURRENCY ──
+function formatCurrency(n, c) {
+  c = c || 'USD';
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: c, minimumFractionDigits: 0
+  }).format(n);
+}
+
+// ── COUNTDOWN ──
+function getCountdown(ts) {
+  const d = Math.max(0, ts - Date.now());
+  return {
+    h: Math.floor(d / 3600000),
+    m: Math.floor((d % 3600000) / 60000),
+    s: Math.floor((d % 60000) / 1000),
+    diff: d
+  };
+}
+
+// ── ANIMATE NUMBER ──
+function animateNumber(el, from, to, dur, prefix) {
+  dur = dur || 900;
+  prefix = prefix || '';
+  const start = performance.now();
+  (function update(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = prefix + Math.round(from + (to - from) * eased).toLocaleString();
+    if (p < 1) requestAnimationFrame(update);
+  })(performance.now());
+}
+
+// ── MAGNETIC BUTTONS ──
+function initMagneticButtons() {
+  document.querySelectorAll('.btn-primary, .btn-accent2, .nav-cta').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width / 2) * 0.22;
+      const dy = (e.clientY - r.top - r.height / 2) * 0.22;
+      btn.style.transform = `translate(${dx}px, ${dy}px) translateY(-3px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+}
+
+// ── SEARCH TABS ──
+function initSearchTabs() {
+  document.querySelectorAll('.search-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+}
+
+// ── NAV ACTIVE LINK ──
+function setNavActive() {
+  const path = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    const href = a.getAttribute('href') || '';
+    const name = href.split('/').pop();
+    a.classList.toggle('active', name === path);
+  });
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  setNavActive();
+  initScrollReveal();
+  initTitleLines();
+  initMagneticButtons();
+  initSearchTabs();
+  spawnParticles(document.querySelector('.hero-particles'));
+});
+</script>
+  <script>
+const DESTINATIONS = [
+  {city:'Tokyo',     emoji:'🗼', code:'TYO', price:480, trend:'↓ 12%', hot:true},
+  {city:'Dubai',     emoji:'🏙️', code:'DXB', price:310, trend:'↑ 8%',  hot:false},
+  {city:'Paris',     emoji:'🗽', code:'CDG', price:390, trend:'↓ 5%',  hot:true},
+  {city:'Bali',      emoji:'🌴', code:'DPS', price:520, trend:'↓ 18%', hot:true},
+  {city:'New York',  emoji:'🌆', code:'JFK', price:290, trend:'↑ 3%',  hot:false},
+  {city:'Sydney',    emoji:'🦘', code:'SYD', price:640, trend:'↓ 9%',  hot:false},
+  {city:'London',    emoji:'🎡', code:'LHR', price:360, trend:'↑ 2%',  hot:true},
+  {city:'Singapore', emoji:'🦁', code:'SIN', price:430, trend:'↓ 7%',  hot:false},
+];
+
+function renderDestinations() {
+  const strip = document.getElementById('destStrip');
+  if (!strip) return;
+  DESTINATIONS.forEach(d => {
+    const card = document.createElement('div');
+    card.className = 'dest-card';
+    card.innerHTML = `
+      <div class="dest-emoji">${d.emoji}</div>
+      <div class="dest-info">
+        <h4>${d.city} ${d.hot?'<span style="font-size:0.7rem;color:var(--accent3)">🔥</span>':''}</h4>
+        <div class="price">From $${d.price}</div>
+        <div class="trend">${d.trend}</div>
+      </div>`;
+    card.addEventListener('click', () => {
+      showPage('search', 'search.html?to=' + d.code + '&from=DEL&mode=all');
+    });
+    strip.appendChild(card);
+  });
+}
+
+// ── HERO SEARCH BAR ──────────────────────────────────────
+function initSearchBar() {
+  let mode = 'all';
+
+  // Set today as default date
+  const di = document.getElementById('hsbDate');
+  if (di) di.value = new Date().toISOString().split('T')[0];
+
+  // Mode pill selection
+  document.querySelectorAll('.hsb-mode-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      // Remove all active classes
+      document.querySelectorAll('.hsb-mode-btn').forEach(b => {
+        b.className = 'hsb-mode-btn';
+      });
+      // Add active class for chosen mode
+      mode = this.getAttribute('data-m');
+      this.className = 'hsb-mode-btn active-' + mode;
+    });
+  });
+
+  // Swap From / To
+  document.getElementById('hsbSwap').addEventListener('click', function() {
+    const f = document.getElementById('hsbFrom');
+    const t = document.getElementById('hsbTo');
+    const tmp = f.value;
+    f.value = t.value;
+    t.value = tmp;
+  });
+
+  // Navigate to search.html with all params
+  function goSearch() {
+    const fromRaw = document.getElementById('hsbFrom').value.trim();
+    const toRaw   = document.getElementById('hsbTo').value.trim();
+    // Accept full city names or codes — take first word as code
+    const from = (fromRaw.split(/[\s·,]/)[0].toUpperCase()) || 'DEL';
+    const to   = (toRaw.split(/[\s·,]/)[0].toUpperCase())   || 'BOM';
+    const date = document.getElementById('hsbDate').value || '';
+    const pax  = document.getElementById('hsbPax').value  || '1';
+    const cls  = document.getElementById('hsbCls').value  || 'All Classes';
+
+    // Build clean URL
+    const url = 'search.html'
+      + '?from=' + encodeURIComponent(from)
+      + '&to='   + encodeURIComponent(to)
+      + '&mode=' + encodeURIComponent(mode)
+      + '&date=' + encodeURIComponent(date)
+      + '&pax='  + encodeURIComponent(pax)
+      + '&cls='  + encodeURIComponent(cls);
+
+    showPage('search', url);
+  }
+
+  document.getElementById('hsbSearch').addEventListener('click', goSearch);
+
+  document.getElementById('hsbFrom').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') goSearch();
+  });
+  document.getElementById('hsbTo').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') goSearch();
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  renderDestinations();
+  initSearchBar();
+});
+</script>
+  </div>
+
+  <!-- SEARCH PAGE -->
+  <div id="page-search" style="display:none">
+
+  <!-- BOOK MODAL -->
+  <div class="modal-overlay" id="bookModal" onclick="if(event.target.id==='bookModal')closeModal()">
+    <div class="modal-box"></div>
+  </div>
+
+  <!-- FREEZE PAYMENT MODAL -->
+  <div class="modal-overlay" id="freezePayModal" onclick="if(event.target===this)closeFreezePayModal()">
+    <div class="fp-box">
+      <button class="modal-close" onclick="closeFreezePayModal()">✕</button>
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="font-size:2rem;">🔒</div>
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;margin:8px 0 4px;">Freeze Price</h3>
+        <p id="fp-route" style="color:var(--accent2);font-weight:700;font-size:1rem;"></p>
+        <p id="fp-operator" style="color:var(--text-muted);font-size:0.85rem;margin-top:2px;"></p>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:14px 18px;margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.9rem;">
+          <span style="color:var(--text-muted);">Ticket Price</span>
+          <span id="fp-ticketprice" style="color:var(--text);font-weight:600;"></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.9rem;">
+          <span style="color:var(--text-muted);"><span id="fp-type"></span> Freeze Fee</span>
+          <span id="fp-fee" style="color:var(--accent2);font-weight:700;"></span>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:8px;display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);">
+          <span>Locks your price for 24 hours</span>
+          <span>Cancel anytime</span>
+        </div>
+      </div>
+      <div style="display:grid;gap:12px;">
+        <div>
+          <label style="font-size:0.78rem;color:var(--text-muted);display:block;margin-bottom:4px;">CARDHOLDER NAME</label>
+          <input id="fp-name" type="text" placeholder="John Doe" class="input-field" style="width:100%;box-sizing:border-box;"/>
+        </div>
+        <div>
+          <label style="font-size:0.78rem;color:var(--text-muted);display:block;margin-bottom:4px;">CARD NUMBER</label>
+          <input id="fp-card" type="text" placeholder="1234 5678 9012 3456" maxlength="19" class="input-field" style="width:100%;box-sizing:border-box;" oninput="this.value=this.value.replace(/[^\d]/g,'').replace(/(.{4})/g,'$1 ').trim()"/>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-muted);display:block;margin-bottom:4px;">EXPIRY</label>
+            <input id="fp-expiry" type="text" placeholder="MM/YY" maxlength="5" class="input-field" style="width:100%;box-sizing:border-box;" oninput="this.value=this.value.replace(/[^\d\/]/g,'').replace(/^(\d{2})(\d)/,'$1/$2')"/>
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-muted);display:block;margin-bottom:4px;">CVV</label>
+            <input id="fp-cvv" type="password" placeholder="•••" maxlength="3" class="input-field" style="width:100%;box-sizing:border-box;"/>
+          </div>
+        </div>
+      </div>
+      <button id="fp-confirm-btn" class="btn-freeze-now" style="width:100%;margin-top:20px;font-size:1rem;">
+        🔒 Pay & Freeze Price
+      </button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo" onclick="showPage('index')" style="cursor: auto">NEXUS<span>TRAVEL</span></div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('index');return false;">Home</a></li>
+      <li><a href="#" onclick="showPage('search');return false;">Book Travel</a></li>
+      <li><a href="#" onclick="showToast('Select a trip below and click 🔒 Freeze to lock its price');return false;">Price Freeze</a></li>
+      <li><a href="#" onclick="showPage('planner');return false;">AI Planner</a></li>
+      <li><a href="#" onclick="showPage('dashboard');return false;">Dashboard</a></li>
+    </ul>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <button class="nav-login-btn" onclick="showPage('login')">Login</button>
+      <button class="nav-cta" onclick="showToast('Select a trip below and click 🔒 Freeze to lock its price')">🔒 Freeze Price</button>
+    </div>
+  </nav>
+
+  <!-- STICKY SEARCH HERO -->
+  <div class="search-hero">
+    <div style="max-width:1280px;margin:0 auto;">
+      <h1>🗺 Search Flights, Trains, Buses &amp; Ships</h1>
+      <div class="mode-tabs">
+        <button class="mode-tab" data-mode="all">🌐 All</button>
+        <button class="mode-tab" data-mode="flights">✈️ Flights</button>
+        <button class="mode-tab" data-mode="trains">🚆 Trains</button>
+        <button class="mode-tab" data-mode="buses">🚌 Buses <span style="font-size:0.6rem;background:rgba(0,245,200,0.15);color:var(--accent2);padding:2px 6px;border-radius:50px;vertical-align:middle;margin-left:3px;">FREEZE</span></button>
+        <button class="mode-tab" data-mode="ships">🚢 Ships</button>
+      </div>
+      <form id="searchForm" class="search-form">
+        <div class="field"><label>From</label>
+          <input id="from" class="input-field" placeholder="City e.g. DEL"/></div>
+        <div class="field"><label>To</label>
+          <input id="to" class="input-field" placeholder="City e.g. BOM"/></div>
+        <div class="field"><label>Date</label>
+          <input id="tDate" type="date" class="input-field"/></div>
+        <div class="field"><label>Passengers</label>
+          <select id="pax" class="input-field">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+          </select></div>
+        <div class="field"><label>Class</label>
+          <select id="cls" class="input-field">
+            <option>All Classes</option>
+            <option>Economy / Sleeper</option>
+            <option>Business / AC</option>
+            <option>First / Suite</option>
+          </select></div>
+        <button type="submit" class="search-btn">🔍 Search</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results-wrap">
+    <div class="live-bar">
+      <div class="live-dot"></div>
+      <strong>Live Schedule</strong>
+      <span>— real-time departures &amp; availability · Buses include price freeze option</span>
+      <div class="live-time" id="liveBarTime"></div>
+    </div>
+    <div id="resultsArea"></div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">NEXUS<span>TRAVEL</span></div>
+    <p>© 2025 NexusTravel. Future Ready Booking System.</p>
+  </footer>
+
+  <script>
+/* ============================================================
+   GLOBAL.JS — NEXUS TRAVEL  |  ADVANCED EDITION
+   Custom cursor, scroll reveal, magnetic buttons,
+   particles, nav scroll state, scroll reveal observer
+   ============================================================ */
+
+// ── CUSTOM CURSOR ──
+(function() {
+  const cursor = document.createElement('div');
+  cursor.id = 'cursor';
+  const ring = document.createElement('div');
+  ring.id = 'cursor-ring';
+  document.body.appendChild(cursor);
+  document.body.appendChild(ring);
+
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+    cursor.style.opacity = '1';
+    ring.style.opacity = '1';
+  });
+
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  const HOVER_SEL = 'a,button,.feat-card,.dest-card,.flight-card,.tier-card,.chip,.freeze-item,.trip-item,.stat-card,.dash-card,.nav-cta,.search-tab,.currency-row,.step';
+  document.addEventListener('mouseover', e => { if(e.target.closest(HOVER_SEL)) document.body.classList.add('cursor-hover'); });
+  document.addEventListener('mouseout',  e => { if(e.target.closest(HOVER_SEL)) document.body.classList.remove('cursor-hover'); });
+  document.documentElement.addEventListener('mouseleave', () => { cursor.style.opacity='0'; ring.style.opacity='0'; });
+  document.documentElement.addEventListener('mouseenter', () => { cursor.style.opacity='1'; ring.style.opacity='1'; });
+})();
+
+// ── NAV SCROLL STATE ──
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.nav');
+  if (nav) nav.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+// ── SCROLL REVEAL ──
+function initScrollReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+}
+
+// ── SECTION TITLE LINE ANIMATION ──
+function initTitleLines() {
+  document.querySelectorAll('.section-title').forEach(el => {
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { el.classList.add('visible'); io.unobserve(el); }
+    }, { threshold: 0.3 });
+    io.observe(el);
+  });
+}
+
+// ── HERO PARTICLES ──
+function spawnParticles(container) {
+  if (!container) return;
+  const colors = ['#4f7fff', '#00f5c8', '#ff4f82', '#7b9fff', '#00c8a8'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 3 + 1.2;
+    const dur  = (4 + Math.random() * 6).toFixed(1);
+    const delay = (Math.random() * 6).toFixed(1);
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    p.style.cssText = [
+      'position:absolute',
+      'border-radius:50%',
+      `width:${size}px`,
+      `height:${size}px`,
+      `background:${color}`,
+      `left:${(Math.random() * 100).toFixed(1)}%`,
+      `top:${(40 + Math.random() * 55).toFixed(1)}%`,
+      `box-shadow:0 0 ${size * 3}px ${color}`,
+      `opacity:0`,
+      `animation:particleFly ${dur}s ${delay}s ease-in-out infinite`
+    ].join(';');
+    container.appendChild(p);
+  }
+}
+
+// ── STORAGE HELPERS ──
+const Store = {
+  get(k) {
+    try { return JSON.parse(localStorage.getItem('nt_' + k)); } catch { return null; }
+  },
+  set(k, v) {
+    try { localStorage.setItem('nt_' + k, JSON.stringify(v)); } catch {}
+  },
+  del(k) {
+    try { localStorage.removeItem('nt_' + k); } catch {}
+  }
+};
+
+// ── TOAST ──
+function showToast(msg, type) {
+  type = type || 'success';
+  let t = document.getElementById('global-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'global-toast';
+    t.className = 'toast';
+    document.body.appendChild(t);
+  }
+  t.innerHTML = msg;
+  t.style.borderColor = type === 'error'
+    ? 'rgba(255,79,130,0.45)'
+    : 'rgba(0,245,200,0.35)';
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── FORMAT CURRENCY ──
+function formatCurrency(n, c) {
+  c = c || 'USD';
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: c, minimumFractionDigits: 0
+  }).format(n);
+}
+
+// ── COUNTDOWN ──
+function getCountdown(ts) {
+  const d = Math.max(0, ts - Date.now());
+  return {
+    h: Math.floor(d / 3600000),
+    m: Math.floor((d % 3600000) / 60000),
+    s: Math.floor((d % 60000) / 1000),
+    diff: d
+  };
+}
+
+// ── ANIMATE NUMBER ──
+function animateNumber(el, from, to, dur, prefix) {
+  dur = dur || 900;
+  prefix = prefix || '';
+  const start = performance.now();
+  (function update(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = prefix + Math.round(from + (to - from) * eased).toLocaleString();
+    if (p < 1) requestAnimationFrame(update);
+  })(performance.now());
+}
+
+// ── MAGNETIC BUTTONS ──
+function initMagneticButtons() {
+  document.querySelectorAll('.btn-primary, .btn-accent2, .nav-cta').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width / 2) * 0.22;
+      const dy = (e.clientY - r.top - r.height / 2) * 0.22;
+      btn.style.transform = `translate(${dx}px, ${dy}px) translateY(-3px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+}
+
+// ── SEARCH TABS ──
+function initSearchTabs() {
+  document.querySelectorAll('.search-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+}
+
+// ── NAV ACTIVE LINK ──
+function setNavActive() {
+  const path = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    const href = a.getAttribute('href') || '';
+    const name = href.split('/').pop();
+    a.classList.toggle('active', name === path);
+  });
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  setNavActive();
+  initScrollReveal();
+  initTitleLines();
+  initMagneticButtons();
+  initSearchTabs();
+  spawnParticles(document.querySelector('.hero-particles'));
+});
+
+  </script>
+  <script>
+
+/* ===== BOOKING SYSTEM — FLIGHTS, TRAINS, BUSES, SHIPS ===== */
+
+// ── DATA ──────────────────────────────────────────────────────
+const DATA = {
+  airlines:  ['NexusAir','AeroFuture','SkyWave','ZenithFly','PolarWings','AtlasJet','SunBird','VistAir'],
+  trains:    ['Rajdhani Express','Shatabdi Neo','Vande Bharat','Duronto X','Gatimaan Exp','Jan Shatabdi','Tejas Express','Humsafar'],
+  buses:     ['VolvoGlide','RedExpress','NightRider','CityLink Ultra','EcoBus','NexBus Pro','SilkRoute Travels','RoyalCruiser'],
+  ships:     ['Neptune Cruises','BlueWave Ferry','OceanLink','SeaRider Express','AquaJet','CoastalCross','PacificStar','AzureVoyage'],
+  cities: {
+    DEL:'New Delhi',BOM:'Mumbai',MAA:'Chennai',CCU:'Kolkata',BLR:'Bengaluru',
+    HYD:'Hyderabad',GOA:'Goa',PNQ:'Pune',AMD:'Ahmedabad',JAI:'Jaipur',
+    LKO:'Lucknow',AGR:'Agra',VNS:'Varanasi',PAT:'Patna',
+    NYC:'New York',DXB:'Dubai',LHR:'London',TYO:'Tokyo',SIN:'Singapore',
+    CDG:'Paris',SYD:'Sydney',DXB:'Dubai',BKK:'Bangkok',KUL:'Kuala Lumpur'
+  }
+};
+
+function cn(c){ return DATA.cities[c]||c; }
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function ri(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function tPlus(min){
+  const d=new Date(Date.now()+min*60000);
+  return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
+}
+function addMins(base,m){
+  const [h,mn]=base.split(':').map(Number);
+  const t=(h*60+mn+m)%1440;
+  return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+}
+function fmtDur(m){ return m>=60?`${Math.floor(m/60)}h ${m%60}m`:`${m}m`; }
+function mkStatus(off){
+  if(off<-8)         return {label:'Departed', cls:'s-departed'};
+  if(off<10)         return {label:'Boarding',  cls:'s-boarding'};
+  if(Math.random()<0.13) return {label:'Delayed +20m',cls:'s-delayed'};
+  return                    {label:'On Time',   cls:'s-ontime'};
+}
+
+// ── GENERATORS ────────────────────────────────────────────────
+function genFlights(from,to){
+  const offsets=[-40,-18,-5,8,22,45,72,110,160,230,310,400];
+  return offsets.map((off,i)=>{
+    const dur=ri(55,520); const dep=tPlus(off);
+    const stopOpts=['Non-stop','Non-stop','Non-stop','1 Stop','1 Stop','2 Stops'];
+    return {type:'flight',id:'FL'+i,icon:'✈️',from,to,
+      fromName:cn(from),toName:cn(to),dep,arr:addMins(dep,dur),
+      duration:fmtDur(dur),stops:pick(stopOpts),
+      operator:pick(DATA.airlines),num:'NX'+ri(100,999),
+      cls:pick(['Economy','Economy Flex','Business','First Class','Premium Eco']),
+      extra:'Gate '+pick(['A3','A12','B7','B14','C3','D15','E2','F8']),
+      price:ri(1800,32000),avail:ri(4,180),status:mkStatus(off)};
+  });
+}
+
+function genTrains(from,to){
+  const offsets=[-25,-8,0,14,32,58,95,140,200,280,380,500];
+  return offsets.map((off,i)=>{
+    const dur=ri(90,960); const dep=tPlus(off);
+    return {type:'train',id:'TR'+i,icon:'🚆',from,to,
+      fromName:cn(from),toName:cn(to),dep,arr:addMins(dep,dur),
+      duration:fmtDur(dur),stops:ri(0,12)+' stops',
+      operator:pick(DATA.trains),num:String(ri(10001,99999)),
+      cls:pick(['Sleeper','3A AC','2A AC','1A AC','Chair Car','Executive CC']),
+      extra:'PF '+ri(1,18),
+      price:ri(180,5800),avail:ri(2,320),status:mkStatus(off)};
+  });
+}
+
+function genBuses(from,to){
+  const offsets=[-20,-5,10,25,48,80,120,170,240,330,440,580];
+  return offsets.map((off,i)=>{
+    const dur=ri(90,720); const dep=tPlus(off);
+    return {type:'bus',id:'BU'+i,icon:'🚌',from,to,
+      fromName:cn(from),toName:cn(to),dep,arr:addMins(dep,dur),
+      duration:fmtDur(dur),stops:ri(0,6)+' stops',
+      operator:pick(DATA.buses),num:'BUS-'+ri(100,999),
+      cls:pick(['AC Sleeper','Non-AC','Volvo AC','Semi-Sleeper','Luxury AC','Seater']),
+      extra:'Bay '+ri(1,24),
+      price:ri(150,2500),avail:ri(2,50),status:mkStatus(off)};
+  });
+}
+
+function genShips(from,to){
+  const offsets=[-90,0,60,180,360,600,900,1260,1800,2400,3000,4320];
+  return offsets.map((off,i)=>{
+    const dur=ri(300,5040); const dep=tPlus(off);
+    return {type:'ship',id:'SH'+i,icon:'🚢',from,to,
+      fromName:cn(from),toName:cn(to),dep,arr:addMins(dep,dur),
+      duration:fmtDur(dur),stops:ri(0,5)+' ports',
+      operator:pick(DATA.ships),num:'VS-'+ri(100,999),
+      cls:pick(['Deck','Economy Cabin','Business Cabin','Suite','Luxury Suite','Presidential']),
+      extra:'Berth '+pick(['A1','B3','C7','D2','E5','F4']),
+      price:ri(800,45000),avail:ri(5,250),status:mkStatus(off)};
+  });
+}
+
+// ── STATE ─────────────────────────────────────────────────────
+let currentMode='all', allResults=[], selectedFreezeTier='basic';
+const freezeTiers=[
+  {id:'basic', label:'Basic',  price:199, hrs:24, desc:'1 traveler'},
+  {id:'plus',  label:'Plus',   price:399, hrs:24, desc:'Up to 4'},
+  {id:'elite', label:'Elite',  price:599, hrs:48, desc:'Unlimited'},
+];
+
+// ── BUS FREEZE CARD ───────────────────────────────────────────
+function makeBusFreezeCard(t){
+  const pct=Math.round((t.avail/50)*100);
+  const availCls=pct>50?'avail-hi':pct>20?'avail-md':'avail-lo';
+  const seatTxt=t.avail<=5?'⚠ Only '+t.avail+' left!':t.avail+' seats';
+
+  const d=document.createElement('div');
+  d.className='freeze-inline';
+  d.style.animationDelay=Math.random()*0.15+'s';
+
+  d.innerHTML=`
+    <div class="freeze-badge">🔒</div>
+    <div class="freeze-body">
+      <div class="route-tag">${t.from} → ${t.to}
+        <span style="font-size:0.72rem;font-weight:400;color:var(--text-muted);margin-left:10px;">${t.operator} · ${t.num}</span>
+      </div>
+      <div class="freeze-meta">
+        <span>🚌 <strong>${t.cls}</strong></span>
+        <span>⏰ Dep <strong>${t.dep}</strong></span>
+        <span>🏁 Arr <strong>${t.arr}</strong></span>
+        <span>⏱ <strong>${t.duration}</strong></span>
+        <span>${t.extra}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+        <div>
+          <div class="freeze-price">&#8377;${t.price.toLocaleString()} <span class="per">/ person</span></div>
+          <div class="avail-bar" style="min-width:120px;">
+            <div class="avail-lbl">${seatTxt}</div>
+            <div class="avail-track"><div class="avail-fill ${availCls}" style="width:${Math.min(pct,100)}%"></div></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.68rem;color:var(--text-muted);margin-bottom:6px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">Choose Freeze Plan</div>
+          <div class="freeze-tiers" id="ftiers-${t.id}">
+            ${freezeTiers.map(ft=>`
+              <div class="ftier ${ft.id==='basic'?'active':''}" data-tier="${ft.id}" data-bus="${t.id}" onclick="selectBusTier('${t.id}','${ft.id}',${t.price})">
+                <div class="fp">+&#8377;${ft.price}</div>
+                <div class="fl">${ft.label} · ${ft.hrs}hr</div>
+                <div class="fl">${ft.desc}</div>
+              </div>`).join('')}
+          </div>
+          <div class="freeze-timer-label">Locks price for 24–48 hrs · Cancel anytime</div>
+        </div>
+      </div>
+    </div>
+    <div class="freeze-actions">
+      <div class="status-pill ${t.status.cls}" style="justify-content:center;">${t.status.label}</div>
+      <button class="btn-freeze-now" id="fzbtn-${t.id}" onclick="doFreezeNow('${t.id}','${t.from}','${t.to}',${t.price},'${t.operator}')">
+        🔒 Freeze Price
+      </button>
+      <button class="btn-book-bus-alt" onclick="openModal(${JSON.stringify(t).replace(/"/g,'&quot;')})">
+        Book Without Freeze
+      </button>
+    </div>`;
+  return d;
+}
+
+function selectBusTier(busId, tierId, basePrice){
+  selectedFreezeTier = tierId;
+  document.querySelectorAll(`#ftiers-${busId} .ftier`).forEach(el=>{
+    el.classList.toggle('active', el.dataset.tier===tierId);
+  });
+  const tier = freezeTiers.find(t=>t.id===tierId);
+  const btn = document.getElementById('fzbtn-'+busId);
+  if(btn) btn.textContent=`🔒 Freeze +₹${tier.price}`;
+}
+
+function doFreezeNow(id, from, to, price, operator){
+  openFreezePayment(from, to, price, operator, 'bus');
+}
+
+// ── REGULAR CARD (flights / trains / ships) ───────────────────
+function makeCard(t){
+  const maxSeats=t.type==='flight'?180:t.type==='train'?400:t.type==='ship'?300:50;
+  const pct=Math.round((t.avail/maxSeats)*100);
+  const availCls=pct>50?'avail-hi':pct>20?'avail-md':'avail-lo';
+  const seatTxt=t.avail<=5?'⚠ Only '+t.avail+' left!':t.avail+' seats';
+  const btnCls=t.type==='flight'?'btn-bk-flight':t.type==='train'?'btn-bk-train':'btn-bk-ship';
+
+  const d=document.createElement('div');
+  d.className='tcard '+t.type;
+  d.style.animationDelay=Math.random()*0.15+'s';
+  d.innerHTML=`
+    <div class="mode-icon">${t.icon}</div>
+    <div class="route-row">
+      <div class="rstation">
+        <div class="rcode">${t.from}</div>
+        <div class="rtime">${t.dep}</div>
+        <div class="rname">${t.fromName}</div>
+      </div>
+      <div class="rmid">
+        <div class="rdur">${t.duration}</div>
+        <div class="rline"></div>
+        <div class="rstops">${t.stops}</div>
+      </div>
+      <div class="rstation">
+        <div class="rcode">${t.to}</div>
+        <div class="rtime">${t.arr}</div>
+        <div class="rname">${t.toName}</div>
+      </div>
+    </div>
+    <div class="op-block">
+      <div class="op-name">${t.operator}</div>
+      <div class="op-num">${t.num}</div>
+      <div class="op-cls">${t.cls}</div>
+      <div class="platform">${t.extra}</div>
+    </div>
+    <div><span class="status-pill ${t.status.cls}">${t.status.label}</span></div>
+    <div class="price-col">
+      <div class="pamount">&#8377;${t.price.toLocaleString()}</div>
+      <div class="pper">per person</div>
+      <div class="avail-bar">
+        <div class="avail-lbl">${seatTxt}</div>
+        <div class="avail-track"><div class="avail-fill ${availCls}" style="width:${Math.min(pct,100)}%"></div></div>
+      </div>
+    </div>
+    <div class="card-btns">
+      <button class="${btnCls}" onclick='openModal(${JSON.stringify(t)})'>Book Now</button>
+      <button class="btn-frz" onclick="quickFreeze('${t.from}','${t.to}',${t.price},'${t.operator}')">🔒 Freeze</button>
+    </div>`;
+  return d;
+}
+
+// ── BOOKING MODAL ─────────────────────────────────────────────
+let activeTrip = null;
+
+function closeModal(){
+  const m = document.getElementById('bookModal');
+  if(m) m.classList.remove('open');
+  document.body.classList.remove('modal-open');
+}
+
+function openModal(t){
+  activeTrip = typeof t==='string'?JSON.parse(t):t;
+  const m=document.getElementById('bookModal');
+  const typeColor={flight:'var(--accent)',train:'#f5c842',ship:'var(--accent3)',bus:'var(--accent2)'};
+  const typeName={flight:'Flight',train:'Train',ship:'Cruise',bus:'Bus'};
+  const typeBook={flight:'flight-book',train:'train-book',ship:'ship-book',bus:'flight-book'};
+  m.querySelector('.modal-box').innerHTML=`
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>${activeTrip.icon} Book ${typeName[activeTrip.type] || activeTrip.type}</h2>
+    <p class="modal-sub">${activeTrip.operator} · ${activeTrip.num} · ${activeTrip.cls}</p>
+    <div class="modal-route">
+      <div><div class="mc" style="color:${typeColor[activeTrip.type]}">${activeTrip.from}</div><div class="mt">${activeTrip.dep}</div></div>
+      <div class="mm">──── ${activeTrip.duration} ────<br/>${activeTrip.stops}</div>
+      <div style="text-align:right"><div class="mc" style="color:${typeColor[activeTrip.type]}">${activeTrip.to}</div><div class="mt">${activeTrip.arr}</div></div>
+    </div>
+    <div class="modal-fields" id="modalFields">
+      <div class="modal-field">
+        <label>Full Name</label>
+        <input id="mName" placeholder="Enter your name" />
+      </div>
+      <div class="modal-field">
+        <label>Email</label>
+        <input id="mEmail" type="email" placeholder="email@example.com" />
+      </div>
+      <div class="modal-field">
+        <label>Phone</label>
+        <input id="mPhone" type="tel" placeholder="+91 XXXXX XXXXX" />
+      </div>
+      <div class="modal-field">
+        <label>Passengers</label>
+        <select id="mPax">
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label>Class</label>
+        <select id="mCls">
+          <option>${activeTrip.cls}</option>
+          <option>Economy</option><option>Business</option><option>First Class</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label>Travel Date</label>
+        <input id="mDate" type="date" />
+      </div>
+    </div>
+    <div class="modal-total">
+      <div class="tl">Total (1 passenger)</div>
+      <div class="tv" id="modalTotal" style="color:${typeColor[activeTrip.type]}">&#8377;${activeTrip.price.toLocaleString()}</div>
+    </div>
+    <button class="btn-confirm-book ${typeBook[activeTrip.type]}" onclick="confirmBook()">
+      ✅ Confirm Booking — &#8377;${activeTrip.price.toLocaleString()}
+    </button>`;
+
+  // Update total when pax changes
+  setTimeout(()=>{
+    document.getElementById('mPax')?.addEventListener('change',e=>{
+      const p=parseInt(e.target.value)||1;
+      document.getElementById('modalTotal').innerHTML='&#8377;'+(activeTrip.price*p).toLocaleString();
+      document.querySelector('.btn-confirm-book').innerHTML='✅ Confirm — &#8377;'+(activeTrip.price*p).toLocaleString();
+    });
+  },100);
+
+  m.classList.add('open');
+  document.body.classList.add('modal-open');
+}
+
+function confirmBook(){
+  const name=document.getElementById('mName')?.value?.trim();
+  const email=document.getElementById('mEmail')?.value?.trim();
+  if(!name||!email){showToast('⚠ Please fill name and email','error');return;}
+  const pax=parseInt(document.getElementById('mPax')?.value)||1;
+  const total=activeTrip.price*pax;
+  const typeColor={flight:'var(--accent)',train:'#f5c842',ship:'var(--accent3)',bus:'var(--accent2)'};
+
+  // Show payment step
+  const box=document.querySelector('.modal-box');
+  box.innerHTML=`
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:4px;">💳 Payment</h2>
+    <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:12px 16px;margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.88rem;">
+        <span style="color:var(--text-muted);">${activeTrip.icon} ${activeTrip.from} → ${activeTrip.to}</span>
+        <span style="color:var(--text-muted);">${activeTrip.operator}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="color:var(--text-muted);font-size:0.85rem;">${pax} passenger${pax>1?'s':''}</span>
+        <span style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:${typeColor[activeTrip.type]||'var(--accent)'};">₹${total.toLocaleString()}</span>
+      </div>
+    </div>
+    <div style="display:grid;gap:12px;margin-bottom:18px;">
+      <div>
+        <label style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:5px;">Cardholder Name</label>
+        <input id="pay-name" type="text" placeholder="Name on card" class="input-field" style="width:100%;box-sizing:border-box;" value="${name}"/>
+      </div>
+      <div>
+        <label style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:5px;">Card Number</label>
+        <input id="pay-card" type="text" placeholder="1234 5678 9012 3456" maxlength="19" class="input-field" style="width:100%;box-sizing:border-box;" oninput="this.value=this.value.replace(/[^\d]/g,'').replace(/(.{4})/g,'$1 ').trim().slice(0,19)"/>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:5px;">Expiry</label>
+          <input id="pay-expiry" type="text" placeholder="MM/YY" maxlength="5" class="input-field" style="width:100%;box-sizing:border-box;" oninput="this.value=this.value.replace(/[^\d\/]/g,'').replace(/^(\d{2})(\d)/,'$1/$2')"/>
+        </div>
+        <div>
+          <label style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:5px;">CVV</label>
+          <input id="pay-cvv" type="password" placeholder="•••" maxlength="3" class="input-field" style="width:100%;box-sizing:border-box;"/>
+        </div>
+      </div>
+    </div>
+    <button onclick="finaliseBooking('${name}','${email}',${pax},${total})" style="width:100%;padding:14px;background:linear-gradient(135deg,var(--accent),#6f9fff);color:#fff;border:none;border-radius:12px;font-family:var(--font-display);font-size:1rem;font-weight:700;cursor: auto;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+      💳 Pay ₹${total.toLocaleString()} & Confirm
+    </button>`;
+}
+
+function finaliseBooking(name, email, pax, total){
+  const card=document.getElementById('pay-card')?.value?.replace(/\s/g,'');
+  const expiry=document.getElementById('pay-expiry')?.value?.trim();
+  const cvv=document.getElementById('pay-cvv')?.value?.trim();
+  if(!card||card.length<16){showToast('⚠ Enter a valid 16-digit card number','error');return;}
+  if(!expiry||expiry.length<5){showToast('⚠ Enter expiry date (MM/YY)','error');return;}
+  if(!cvv||cvv.length<3){showToast('⚠ Enter CVV','error');return;}
+
+  const box=document.querySelector('.modal-box');
+  box.innerHTML=`
+    <div class="success-state" style="text-align:center;padding:32px 16px;">
+      <div style="font-size:3rem;margin-bottom:12px;">🎉</div>
+      <h3 style="font-family:var(--font-display);font-size:1.4rem;color:var(--accent2);margin-bottom:8px;">Booking Confirmed!</h3>
+      <p style="color:var(--text-muted);margin-bottom:4px;">${activeTrip.icon} ${activeTrip.from} → ${activeTrip.to}</p>
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:12px;">${activeTrip.operator} · ${activeTrip.num} · ${pax} pax</p>
+      <p style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--accent2);margin-bottom:8px;">₹${Number(total).toLocaleString()} paid</p>
+      <p style="color:var(--text-muted);font-size:0.8rem;">Confirmation sent to ${email}</p>
+      <p style="color:var(--text-muted);font-size:0.75rem;margin-top:4px;">Ref: NX${Date.now().toString().slice(-8)}</p>
+      <button style="margin-top:24px;padding:10px 32px;background:var(--accent2);color:#000;border:none;border-radius:10px;font-family:var(--font-display);font-weight:700;font-size:0.95rem;cursor: auto;" onclick="closeModal()">Done</button>
+    </div>`;
+  showToast('🎉 Booking confirmed! Check your email.');
+}
+
+function openFreezePayment(from, to, price, operator, type){
+  const fee = type === 'bus' ? 50 : 200;
+  const icon = type === 'bus' ? '🚌' : '✈️';
+  const m = document.getElementById('freezePayModal');
+  document.getElementById('fp-route').textContent = `${icon} ${from} → ${to}`;
+  document.getElementById('fp-operator').textContent = operator;
+  document.getElementById('fp-ticketprice').textContent = '₹' + price.toLocaleString();
+  document.getElementById('fp-fee').textContent = '₹' + fee;
+  document.getElementById('fp-type').textContent = type === 'bus' ? 'Bus' : 'Flight';
+  document.getElementById('fp-confirm-btn').onclick = () => confirmFreezePayment(from, to, price, operator, fee);
+  m.classList.add('open');
+}
+
+function confirmFreezePayment(from, to, price, operator, fee){
+  const card = document.getElementById('fp-card').value.trim();
+  const name = document.getElementById('fp-name').value.trim();
+  const expiry = document.getElementById('fp-expiry').value.trim();
+  const cvv = document.getElementById('fp-cvv').value.trim();
+  if(!name || !card || !expiry || !cvv){ showToast('⚠ Please fill all payment details','error'); return; }
+  if(card.replace(/\s/g,'').length < 16){ showToast('⚠ Enter a valid 16-digit card number','error'); return; }
+
+  const box = document.getElementById('freezePayModal').querySelector('.fp-box');
+  box.innerHTML = `
+    <div style="text-align:center;padding:40px 20px;">
+      <div style="font-size:3rem;margin-bottom:16px;">🔒</div>
+      <h3 style="font-family:var(--font-display);font-size:1.4rem;color:var(--accent2);margin-bottom:8px;">Price Frozen!</h3>
+      <p style="color:var(--text-muted);margin-bottom:6px;">${from} → ${to} · ${operator}</p>
+      <p style="color:var(--text);margin-bottom:4px;">Ticket Price: <strong>₹${price.toLocaleString()}</strong></p>
+      <p style="color:var(--accent2);font-size:1.1rem;font-weight:700;margin-bottom:4px;">Freeze Fee Paid: ₹${fee}</p>
+      <p style="color:var(--text-muted);font-size:0.8rem;margin-bottom:24px;">Your price is locked for 24 hours · Ref: NX${Date.now().toString().slice(-8)}</p>
+      <button onclick="closeFreezePayModal()" style="background:var(--accent2);color:#000;border:none;padding:12px 32px;border-radius:8px;font-weight:700;cursor: auto;font-size:1rem;">Done</button>
+    </div>`;
+  showToast('🔒 Price frozen successfully!');
+}
+
+function closeFreezePayModal(){
+  document.getElementById('freezePayModal').classList.remove('open');
+}
+
+function quickFreeze(from,to,price,operator){
+  openFreezePayment(from, to, price, operator, 'flight');
+}
+
+// ── RENDER ────────────────────────────────────────────────────
+function sortArr(arr,key){
+  const s=[...arr];
+  if(key==='price')  s.sort((a,b)=>a.price-b.price);
+  else if(key==='avail') s.sort((a,b)=>b.avail-a.avail);
+  else s.sort((a,b)=>a.dep.localeCompare(b.dep));
+  return s;
+}
+
+function makeDivider(icon,label,count){
+  const d=document.createElement('div');
+  d.className='section-divider';
+  d.innerHTML=`<div class="sd-line"></div>
+    <div class="sd-label">${icon} ${label}
+      <span style="color:var(--text-muted);font-weight:400;margin-left:4px;">(${count})</span>
+    </div>
+    <div class="sd-line"></div>`;
+  return d;
+}
+
+function renderSection(area,list,icon,label,isBus,sortKey){
+  if(!list.length) return;
+  area.appendChild(makeDivider(icon,label,list.length));
+  sortArr(list,sortKey).forEach((t,i)=>{
+    const card=isBus?makeBusFreezeCard(t):makeCard(t);
+    card.style.animationDelay=(i*0.035)+'s';
+    area.appendChild(card);
+  });
+}
+
+function renderResults(mode,sortKey){
+  sortKey=sortKey||'dep';
+  const area=document.getElementById('resultsArea');
+  if(!area) return;
+  area.querySelectorAll('.tcard,.freeze-inline,.section-divider').forEach(e=>e.remove());
+
+  const fl=allResults.filter(t=>t.type==='flight');
+  const tr=allResults.filter(t=>t.type==='train');
+  const bu=allResults.filter(t=>t.type==='bus');
+  const sh=allResults.filter(t=>t.type==='ship');
+
+  if(mode==='all'){
+    renderSection(area,fl,'✈️','Flights',false,sortKey);
+    renderSection(area,tr,'🚆','Trains',false,sortKey);
+    renderSection(area,bu,'🚌','Buses (Freeze Available)',true,sortKey);
+    renderSection(area,sh,'🚢','Ships',false,sortKey);
+  } else if(mode==='flights') renderSection(area,fl,'✈️','Flights',false,sortKey);
+  else if(mode==='trains')    renderSection(area,tr,'🚆','Trains',false,sortKey);
+  else if(mode==='buses')     renderSection(area,bu,'🚌','Buses — Price Freeze Available',true,sortKey);
+  else if(mode==='ships')     renderSection(area,sh,'🚢','Ships & Cruises',false,sortKey);
+}
+
+function updateStats(){
+  const strip=document.getElementById('statsStrip');
+  if(!strip) return;
+  const fl=allResults.filter(t=>t.type==='flight');
+  const tr=allResults.filter(t=>t.type==='train');
+  const bu=allResults.filter(t=>t.type==='bus');
+  const sh=allResults.filter(t=>t.type==='ship');
+  const ontime=allResults.filter(t=>t.status.label==='On Time').length;
+  const cheapest=Math.min(...allResults.map(t=>t.price));
+  strip.innerHTML=`
+    <div class="stat-pill">✈ <strong style="color:var(--accent)">${fl.length}</strong> flights</div>
+    <div class="stat-pill">🚆 <strong style="color:#f5c842">${tr.length}</strong> trains</div>
+    <div class="stat-pill">🚌 <strong style="color:var(--accent2)">${bu.length}</strong> buses</div>
+    <div class="stat-pill">🚢 <strong style="color:var(--accent3)">${sh.length}</strong> ships</div>
+    <div class="stat-pill">● <strong style="color:var(--accent2)">${ontime}</strong> on time</div>
+    <div class="stat-pill">From <strong style="color:var(--accent2)">&#8377;${cheapest.toLocaleString()}</strong></div>`;
+}
+
+// ── SEARCH ────────────────────────────────────────────────────
+function runSearch(from,to){
+  allResults=[
+    ...genFlights(from,to),
+    ...genTrains(from,to),
+    ...genBuses(from,to),
+    ...genShips(from,to)
+  ];
+
+  const area=document.getElementById('resultsArea');
+  if(!area) return;
+  area.innerHTML='';
+
+  const strip=document.createElement('div');
+  strip.className='stats-strip'; strip.id='statsStrip';
+  area.appendChild(strip);
+
+  const hdr=document.createElement('div');
+  hdr.className='results-header';
+  hdr.innerHTML=`<h2 id="resCount">${allResults.length} results</h2>
+    <select class="sort-select" id="sortSel">
+      <option value="dep">Departure Time</option>
+      <option value="price">Lowest Price</option>
+      <option value="avail">Most Seats</option>
+    </select>`;
+  area.appendChild(hdr);
+  document.getElementById('sortSel').addEventListener('change',e=>{
+    renderResults(currentMode,e.target.value);
+    updateStats();
+  });
+
+  updateStats();
+  renderResults(currentMode,'dep');
+  area.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── LIVE CLOCK ────────────────────────────────────────────────
+function startClock(){
+  const tick=()=>{
+    const t=new Date().toLocaleTimeString();
+    const a=document.getElementById('liveBarTime');
+    if(a) a.textContent=t;
+  };
+  tick(); setInterval(tick,1000);
+}
+
+// ── INIT ─────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded',()=>{
+  // Mode tabs
+  document.querySelectorAll('.mode-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('.mode-tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      currentMode=tab.dataset.mode;
+      const sk=document.getElementById('sortSel')?.value||'dep';
+      renderResults(currentMode,sk);
+      const c=document.getElementById('resCount');
+      if(c){
+        const vis=currentMode==='all'?allResults:allResults.filter(t=>t.type===currentMode.slice(0,-1)||t.type===currentMode.replace(/s$/,''));
+        c.textContent=allResults.length+' results';
+      }
+    });
+  });
+
+  // Close modal on overlay click
+  document.getElementById('bookModal')?.addEventListener('click',e=>{
+    if(e.target.id==='bookModal') closeModal();
+  });
+
+  // Form submit
+  document.getElementById('searchForm')?.addEventListener('submit',e=>{
+    e.preventDefault();
+    const from=(document.getElementById('from')?.value||'DEL').toUpperCase().trim();
+    const to=(document.getElementById('to')?.value||'BOM').toUpperCase().trim();
+    runSearch(from||'DEL',to||'BOM');
+  });
+
+  // ── READ URL PARAMS from homepage ──
+  const p = new URLSearchParams(location.search);
+  const from = (p.get('from') || 'DEL').split(/[\s·,]/)[0].toUpperCase() || 'DEL';
+  const to   = (p.get('to')   || 'BOM').split(/[\s·,]/)[0].toUpperCase() || 'BOM';
+  const modeParam = p.get('mode') || 'all';
+  const dateParam = p.get('date') || '';
+
+  // Set mode — clear ALL tabs, activate the matching one
+  currentMode = ['all','flights','trains','buses','ships'].includes(modeParam) ? modeParam : 'all';
+  document.querySelectorAll('.mode-tab').forEach(tab => {
+    tab.classList.remove('active');
+    if (tab.getAttribute('data-mode') === currentMode) tab.classList.add('active');
+  });
+
+  // Pre-fill form
+  if (document.getElementById('from'))  document.getElementById('from').value  = from;
+  if (document.getElementById('to'))    document.getElementById('to').value    = to;
+  if (document.getElementById('tDate') && dateParam) document.getElementById('tDate').value = dateParam;
+
+  // Toast
+  if (p.get('from') || p.get('to')) {
+    const names = {all:'All Transport',flights:'Flights',trains:'Trains',buses:'Buses',ships:'Ships'};
+    setTimeout(() => showToast('🔍 ' + (names[currentMode]||'Search') + ': ' + from + ' → ' + to), 400);
+  }
+
+  runSearch(from, to);
+  startClock();
+});
+
+  </script>
+  </div>
+
+  <script>
+
+  // ── AUTH STATE ──────────────────────────────────────────────
+  let currentUser = null;
+
+  function doLogin() {
+    const email = document.getElementById('login-email').value.trim();
+    const pass  = document.getElementById('login-pass').value.trim();
+    if (!email || !pass) { showToast('⚠ Please enter email and password', 'error'); return; }
+    if (!email.includes('@')) { showToast('⚠ Enter a valid email', 'error'); return; }
+    if (pass.length < 6) { showToast('⚠ Password too short', 'error'); return; }
+    currentUser = { name: email.split('@')[0], email };
+    updateNavForUser();
+    showPage('index');
+    showToast('👋 Welcome back, ' + currentUser.name + '!');
+  }
+
+  function doRegister() {
+    const name  = document.getElementById('reg-name').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const pass  = document.getElementById('reg-pass').value.trim();
+    const pass2 = document.getElementById('reg-pass2').value.trim();
+    if (!name || !email || !pass || !pass2) { showToast('⚠ Please fill all fields', 'error'); return; }
+    if (!email.includes('@')) { showToast('⚠ Enter a valid email', 'error'); return; }
+    if (pass.length < 8) { showToast('⚠ Password must be at least 8 characters', 'error'); return; }
+    if (pass !== pass2) { showToast('⚠ Passwords do not match', 'error'); return; }
+    currentUser = { name, email };
+    updateNavForUser();
+    showPage('index');
+    showToast('🎉 Account created! Welcome, ' + name + '!');
+  }
+
+  function doLogout() {
+    currentUser = null;
+    updateNavForUser();
+    showToast('👋 Logged out successfully');
+  }
+
+  function updateNavForUser() {
+    document.querySelectorAll('.nav-login-btn').forEach(btn => {
+      if (currentUser) {
+        btn.outerHTML = '<div class="auth-user-badge nav-login-btn">👤 ' + currentUser.name + ' <span onclick="doLogout()" style="margin-left:6px;opacity:0.6;cursor: auto;" title="Logout">✕</span></div>';
+      } else {
+        btn.outerHTML = '<button class="nav-login-btn" onclick="showPage(&quot;login&quot;)">Login</button>';
+      }
+    });
+  }
+
+
+  function dashboardBookings() {
+    const trips = [
+      { icon:'✈️', route:'DEL → BOM', op:'VistAir NX750', date:'12 Mar 2026', price:'₹20,990', status:'Confirmed', color:'var(--accent2)' },
+      { icon:'🚆', route:'MUM → PUN', op:'RailEx NX102', date:'18 Mar 2026', price:'₹1,240',  status:'Confirmed', color:'var(--accent2)' },
+      { icon:'🚌', route:'BLR → GOA', op:'SkyBus NX44',  date:'25 Mar 2026', price:'₹880',   status:'Pending',   color:'#f5c518' },
+    ];
+    return trips.map(t => `
+      <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <div style="font-size:1.8rem;">${t.icon}</div>
+        <div style="flex:1;min-width:120px;">
+          <div style="font-family:var(--font-display);font-weight:700;font-size:1rem;">${t.route}</div>
+          <div style="color:var(--text-muted);font-size:0.82rem;margin-top:2px;">${t.op} · ${t.date}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:var(--font-display);font-weight:700;color:var(--accent);font-size:1.1rem;">${t.price}</div>
+          <div style="font-size:0.78rem;color:${t.color};margin-top:2px;">${t.status}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  function generatePlan() {
+    const input = document.getElementById('planner-input').value.trim();
+    const style = document.getElementById('planner-style').value;
+    const days  = document.getElementById('planner-days').value;
+    const pax   = document.getElementById('planner-pax').value;
+    if (!input) { showToast('⚠ Please describe your trip first', 'error'); return; }
+    const result = document.getElementById('planner-result');
+    result.style.display = 'block';
+    result.innerHTML = '<div style="text-align:center;padding:32px;color:var(--text-muted);">✨ Generating your itinerary...</div>';
+    setTimeout(() => {
+      const dest = input.split(' ').slice(-1)[0].replace(/[^a-zA-Z]/g,'') || 'your destination';
+      result.innerHTML = `
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin:0 0 20px;color:var(--accent2);">✨ Your ${days} ${style} Itinerary</h3>
+        ${[...Array(parseInt(days))].map((_,i) => `
+          <div style="border-left:2px solid var(--accent);padding-left:16px;margin-bottom:20px;">
+            <div style="font-family:var(--font-display);font-weight:700;color:var(--accent);margin-bottom:8px;">Day ${i+1}</div>
+            <div style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;">
+              ${i===0?'🛬 Arrive & check in · Explore local market · Welcome dinner':''}
+              ${i===1?'🏖 Morning excursion · Afternoon leisure · Local cuisine evening':''}
+              ${i===2?'🗺 Cultural sightseeing · Shopping · Sunset viewpoint':''}
+              ${i>2?'🎯 Exploration · Local experiences · Evening at leisure':''}
+            </div>
+          </div>`).join('')}
+        <div style="background:var(--accent-dim);border:1px solid var(--accent);border-radius:12px;padding:16px;margin-top:8px;">
+          <div style="font-size:0.85rem;color:var(--text-muted);">Estimated Budget · ${pax} traveler(s) · ${style}</div>
+          <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--accent);margin-top:4px;">₹${(Math.floor(Math.random()*80+20)*1000).toLocaleString()}</div>
+        </div>
+        <button onclick="showPage('search')" style="margin-top:16px;width:100%;padding:12px;background:linear-gradient(135deg,var(--accent2),#00c4a0);color:#000;border:none;border-radius:10px;font-family:var(--font-display);font-weight:700;font-size:0.95rem;cursor: auto;">✈️ Book This Trip</button>`;
+    }, 1500);
+  }
+
+  function showPage(page, url) {
+    document.getElementById('page-index').style.display = page === 'index' ? 'block' : 'none';
+    document.getElementById('page-search').style.display = page === 'search' ? 'block' : 'none';
+    document.getElementById('page-login').style.display = page === 'login' ? 'flex' : 'none';
+    document.getElementById('page-register').style.display = page === 'register' ? 'flex' : 'none';
+    document.getElementById('page-planner').style.display = page === 'planner' ? 'block' : 'none';
+    document.getElementById('page-dashboard').style.display = page === 'dashboard' ? 'block' : 'none';
+    // Update active nav link
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    if (page === 'index') document.querySelectorAll('.nav-links a')[0].classList.add('active');
+    if (page === 'search') document.querySelectorAll('.nav-links a')[1].classList.add('active');
+    // If URL params passed, apply them to search page
+    if (url && page === 'search') {
+      try {
+        const params = new URLSearchParams(url.split('?')[1] || '');
+        const from = params.get('from') || 'DEL';
+        const to = params.get('to') || 'BOM';
+        const mode = params.get('mode') || 'all';
+        const date = params.get('date') || '';
+        if (document.getElementById('from')) document.getElementById('from').value = from;
+        if (document.getElementById('to')) document.getElementById('to').value = to;
+        if (document.getElementById('tDate') && date) document.getElementById('tDate').value = date;
+        document.querySelectorAll('.mode-tab').forEach(t => {
+          t.classList.remove('active');
+          if (t.getAttribute('data-mode') === mode) t.classList.add('active');
+        });
+        if (typeof runSearch === 'function') setTimeout(() => runSearch(from, to), 100);
+      } catch(e) {}
+    }
+    window.scrollTo(0, 0);
+  }
+  </script>
+
+  <!-- LOGIN PAGE -->
+  <div id="page-login" style="display:none;min-height:100vh;align-items:center;justify-content:center;padding:40px 20px;">
+    <div class="auth-card">
+      <div class="auth-glow"></div>
+      <div class="auth-logo" onclick="showPage('index')" style="cursor: auto">NEXUS<span>TRAVEL</span></div>
+      <h2 class="auth-title">Welcome back</h2>
+      <p class="auth-sub">Sign in to your account</p>
+      <div class="auth-fields">
+        <div class="auth-field">
+          <label>Email</label>
+          <input id="login-email" type="email" placeholder="you@example.com" class="input-field" style="width:100%;box-sizing:border-box;"/>
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <input id="login-pass" type="password" placeholder="••••••••" class="input-field" style="width:100%;box-sizing:border-box;"/>
+        </div>
+      </div>
+      <button class="auth-btn" onclick="doLogin()">Sign In →</button>
+      <p class="auth-switch">Don't have an account? <a href="#" onclick="showPage('register');return false;">Register</a></p>
+    </div>
+  </div>
+
+  <!-- REGISTER PAGE -->
+  <div id="page-register" style="display:none;min-height:100vh;align-items:center;justify-content:center;padding:40px 20px;">
+    <div class="auth-card">
+      <div class="auth-glow"></div>
+      <div class="auth-logo" onclick="showPage('index')" style="cursor: auto">NEXUS<span>TRAVEL</span></div>
+      <h2 class="auth-title">Create account</h2>
+      <p class="auth-sub">Join millions of smart travelers</p>
+      <div class="auth-fields">
+        <div class="auth-field">
+          <label>Full Name</label>
+          <input id="reg-name" type="text" placeholder="John Doe" class="input-field" style="width:100%;box-sizing:border-box;"/>
+        </div>
+        <div class="auth-field">
+          <label>Email</label>
+          <input id="reg-email" type="email" placeholder="you@example.com" class="input-field" style="width:100%;box-sizing:border-box;"/>
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <input id="reg-pass" type="password" placeholder="Min 8 characters" class="input-field" style="width:100%;box-sizing:border-box;"/>
+        </div>
+        <div class="auth-field">
+          <label>Confirm Password</label>
+          <input id="reg-pass2" type="password" placeholder="Repeat password" class="input-field" style="width:100%;box-sizing:border-box;"/>
+        </div>
+      </div>
+      <button class="auth-btn" onclick="doRegister()">Create Account →</button>
+      <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('login');return false;">Sign in</a></p>
+    </div>
+  </div>
+
+  <!-- AI PLANNER PAGE -->
+  <div id="page-planner" style="display:none;min-height:100vh;padding:0;">
+    <nav class="nav">
+      <div class="nav-logo" onclick="showPage('index')" style="cursor: auto">NEXUS<span>TRAVEL</span></div>
+      <ul class="nav-links">
+        <li><a href="#" onclick="showPage('index');return false;">Home</a></li>
+        <li><a href="#" onclick="showPage('search');return false;">Book Travel</a></li>
+        <li><a href="#" onclick="showPage('planner');return false;" class="active">AI Planner</a></li>
+        <li><a href="#" onclick="showPage('dashboard');return false;">Dashboard</a></li>
+      </ul>
+      <button class="nav-login-btn" onclick="showPage('login')">Login</button>
+    </nav>
+    <div style="max-width:900px;margin:0 auto;padding:60px 24px;">
+      <div style="text-align:center;margin-bottom:48px;">
+        <div style="display:inline-block;background:var(--accent-dim);border:1px solid var(--accent);border-radius:999px;padding:6px 18px;font-size:0.78rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">✦ AI-Powered</div>
+        <h1 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin:0 0 12px;background:linear-gradient(135deg,var(--text),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">AI Travel Planner</h1>
+        <p style="color:var(--text-muted);font-size:1rem;max-width:500px;margin:0 auto;">Describe your dream trip and let AI build the perfect itinerary for you.</p>
+      </div>
+      <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:32px;margin-bottom:24px;">
+        <label style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:10px;">Where do you want to go?</label>
+        <textarea id="planner-input" placeholder="e.g. 7-day trip to Goa for 2 adults, budget ₹50,000, interested in beaches and local food..." style="width:100%;box-sizing:border-box;height:120px;background:rgba(255,255,255,0.04);border:1px solid var(--glass-border);border-radius:12px;padding:14px;color:var(--text);font-family:var(--font-body);font-size:0.95rem;resize:vertical;outline:none;"></textarea>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px;">
+          <div>
+            <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:6px;">TRAVEL STYLE</label>
+            <select id="planner-style" class="input-field" style="width:100%;box-sizing:border-box;">
+              <option>Budget</option><option>Comfort</option><option>Luxury</option><option>Adventure</option><option>Family</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:6px;">DURATION</label>
+            <select id="planner-days" class="input-field" style="width:100%;box-sizing:border-box;">
+              <option>3 Days</option><option>5 Days</option><option>7 Days</option><option>10 Days</option><option>14 Days</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:6px;">TRAVELERS</label>
+            <select id="planner-pax" class="input-field" style="width:100%;box-sizing:border-box;">
+              <option>1</option><option>2</option><option>3-4</option><option>5+</option>
+            </select>
+          </div>
+        </div>
+        <button onclick="generatePlan()" style="width:100%;margin-top:20px;padding:14px;background:linear-gradient(135deg,var(--accent),#6f9fff);color:#fff;border:none;border-radius:12px;font-family:var(--font-display);font-size:1rem;font-weight:700;cursor: auto;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">✨ Generate My Itinerary</button>
+      </div>
+      <div id="planner-result" style="display:none;background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:32px;"></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD PAGE -->
+  <div id="page-dashboard" style="display:none;min-height:100vh;padding:0;">
+    <nav class="nav">
+      <div class="nav-logo" onclick="showPage('index')" style="cursor: auto">NEXUS<span>TRAVEL</span></div>
+      <ul class="nav-links">
+        <li><a href="#" onclick="showPage('index');return false;">Home</a></li>
+        <li><a href="#" onclick="showPage('search');return false;">Book Travel</a></li>
+        <li><a href="#" onclick="showPage('planner');return false;">AI Planner</a></li>
+        <li><a href="#" onclick="showPage('dashboard');return false;" class="active">Dashboard</a></li>
+      </ul>
+      <button class="nav-login-btn" onclick="showPage('login')">Login</button>
+    </nav>
+    <div style="max-width:1100px;margin:0 auto;padding:60px 24px;">
+      <h1 style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin:0 0 8px;">My Dashboard</h1>
+      <p style="color:var(--text-muted);margin:0 0 40px;">Track your bookings, saved trips and spending.</p>
+      <!-- Stats -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:36px;">
+        <div class="stat-card" style="background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:24px;">
+          <div style="font-size:2rem;margin-bottom:8px;">✈️</div>
+          <div style="font-size:2rem;font-family:var(--font-display);font-weight:800;color:var(--accent);">12</div>
+          <div style="color:var(--text-muted);font-size:0.85rem;margin-top:4px;">Trips Booked</div>
+        </div>
+        <div class="stat-card" style="background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:24px;">
+          <div style="font-size:2rem;margin-bottom:8px;">🔒</div>
+          <div style="font-size:2rem;font-family:var(--font-display);font-weight:800;color:var(--accent2);">3</div>
+          <div style="color:var(--text-muted);font-size:0.85rem;margin-top:4px;">Frozen Prices</div>
+        </div>
+        <div class="stat-card" style="background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:24px;">
+          <div style="font-size:2rem;margin-bottom:8px;">💰</div>
+          <div style="font-size:2rem;font-family:var(--font-display);font-weight:800;color:var(--accent3);">₹2.4L</div>
+          <div style="color:var(--text-muted);font-size:0.85rem;margin-top:4px;">Total Spent</div>
+        </div>
+        <div class="stat-card" style="background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:24px;">
+          <div style="font-size:2rem;margin-bottom:8px;">⭐</div>
+          <div style="font-size:2rem;font-family:var(--font-display);font-weight:800;color:#f5c518;">4.8</div>
+          <div style="color:var(--text-muted);font-size:0.85rem;margin-top:4px;">Avg Rating</div>
+        </div>
+      </div>
+      <!-- Recent Bookings -->
+      <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin:0 0 16px;">Recent Bookings</h2>
+      <div style="display:grid;gap:12px;margin-bottom:36px;">
+        ${dashboardBookings()}
+      </div>
+      <!-- Quick Actions -->
+      <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin:0 0 16px;">Quick Actions</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
+        <button onclick="showPage('search')" style="background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:12px;padding:16px;font-family:var(--font-body);font-size:0.9rem;cursor: auto;transition:all 0.3s;" onmouseover="this.style.background='var(--accent)';this.style.color='#fff'" onmouseout="this.style.background='var(--accent-dim)';this.style.color='var(--accent)'">✈️ Book New Trip</button>
+        <button onclick="showPage('planner')" style="background:var(--accent2-dim);border:1px solid var(--accent2);color:var(--accent2);border-radius:12px;padding:16px;font-family:var(--font-body);font-size:0.9rem;cursor: auto;transition:all 0.3s;" onmouseover="this.style.background='var(--accent2)';this.style.color='#000'" onmouseout="this.style.background='var(--accent2-dim)';this.style.color='var(--accent2)'">✨ AI Planner</button>
+        <button onclick="showToast('Price alerts coming soon!')" style="background:var(--accent3-dim);border:1px solid var(--accent3);color:var(--accent3);border-radius:12px;padding:16px;font-family:var(--font-body);font-size:0.9rem;cursor: auto;transition:all 0.3s;" onmouseover="this.style.background='var(--accent3)';this.style.color='#fff'" onmouseout="this.style.background='var(--accent3-dim)';this.style.color='var(--accent3)'">🔔 Price Alerts</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
